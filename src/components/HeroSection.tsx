@@ -44,8 +44,9 @@ export function HeroSection() {
             Asegura los pagos de tus fletes.
           </h1>
           <p className="text-lg text-[#4A5550] max-w-[48ch] mb-8">
-            Conectamos gandoleros con clientes garantizando pagos seguros en USDC y entregas
-            responsables. Sin anticipos perdidos ni cancelaciones de último minuto.
+            Conectamos gandoleros con clientes garantizando pagos seguros en
+            USDC y entregas responsables. Sin anticipos perdidos ni
+            cancelaciones de último minuto.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
@@ -64,8 +65,6 @@ export function HeroSection() {
           </div>
         </motion.div>
       </div>
-
-
     </section>
   );
 }

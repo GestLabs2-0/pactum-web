@@ -2,8 +2,11 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+
 import { MiniTruckIcon } from "@/icons/MiniTruckIcon";
 import type { FreightStage } from "@/types/freight";
+
+const ROUTE_DASHES = Array.from({ length: 28 }, (_, idx) => `dash-${idx}`);
 
 const STAGES: FreightStage[] = [
   {
@@ -45,7 +48,8 @@ export function FreightRouteSection() {
             Recorre la ruta de un flete protegido
           </h2>
           <p className="text-[#4A5550] text-base max-w-xl mx-auto">
-            Cada etapa del viaje queda respaldada en escrow desde la salida en patio hasta la descarga final.
+            Cada etapa del viaje queda respaldada en escrow desde la salida en
+            patio hasta la descarga final.
           </p>
         </div>
 
@@ -59,8 +63,11 @@ export function FreightRouteSection() {
             aria-hidden="true"
             className="absolute left-[29px] md:left-[41px] top-0 bottom-0 w-0.5 flex flex-col justify-between overflow-hidden"
           >
-            {Array.from({ length: 28 }).map((_, i) => (
-              <span key={i} className="w-full h-4 bg-[#B5892E] shrink-0 my-2" />
+            {ROUTE_DASHES.map((dashId) => (
+              <span
+                key={dashId}
+                className="w-full h-4 bg-[#B5892E] shrink-0 my-2"
+              />
             ))}
           </div>
 
@@ -82,7 +89,9 @@ export function FreightRouteSection() {
                 <h3 className="font-[family-name:var(--font-display)] text-xl md:text-2xl font-bold text-[#0F3D2E] mb-2.5">
                   {stage.title}
                 </h3>
-                <p className="text-[#4A5550] text-base max-w-[65ch]">{stage.body}</p>
+                <p className="text-[#4A5550] text-base max-w-[65ch]">
+                  {stage.body}
+                </p>
               </article>
             ))}
           </div>

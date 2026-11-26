@@ -1,6 +1,12 @@
 "use client";
 
-import { Center, ContactShadows, Environment,  useAnimations, useGLTF } from "@react-three/drei";
+import {
+  Center,
+  ContactShadows,
+  Environment,
+  useAnimations,
+  useGLTF,
+} from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useRef } from "react";
 import type { Group } from "three";
@@ -28,24 +34,22 @@ function TruckModel() {
     const remaining = TARGET_Z - group.position.z;
 
     if (remaining > 0.02) {
-       // Avanza y desacelera suavemente al acercarse a TARGET_Z
-       const step = Math.min(remaining, delta * Math.max(0.2, remaining * 1.4));
-       group.position.z += step;
-       group.position.y = -0.1 + Math.abs(Math.sin(state.clock.elapsedTime * 5.2)) * 0.01;
+      // Avanza y desacelera suavemente al acercarse a TARGET_Z
+      const step = Math.min(remaining, delta * Math.max(0.2, remaining * 1.4));
+      group.position.z += step;
+      group.position.y =
+        -0.1 + Math.abs(Math.sin(state.clock.elapsedTime * 5.2)) * 0.01;
 
-       // Las ruedas giran proporcionalmente al avance
-       group.traverse((obj) => {
-         if (obj.name.startsWith("wheels_Circle")) {
-           obj.rotation.x += step * 3.1;
-         }
-       });
-     } else {
-       group.position.z = TARGET_Z;
-       group.position.y = -0.1;
-     }
-
-
-
+      // Las ruedas giran proporcionalmente al avance
+      group.traverse((obj) => {
+        if (obj.name.startsWith("wheels_Circle")) {
+          obj.rotation.x += step * 3.1;
+        }
+      });
+    } else {
+      group.position.z = TARGET_Z;
+      group.position.y = -0.1;
+    }
   });
 
   return (
@@ -76,7 +80,11 @@ export function TruckCanvas() {
         <fog attach="fog" args={["#F7F6F2", 9, 20]} />
         <ambientLight intensity={0.95} />
         <directionalLight position={[6, 9, 5]} intensity={2.0} castShadow />
-        <directionalLight position={[-6, 3, -4]} intensity={0.75} color="#B5892E" />
+        <directionalLight
+          position={[-6, 3, -4]}
+          intensity={0.75}
+          color="#B5892E"
+        />
 
         <Suspense fallback={null}>
           <TruckModel />
@@ -89,7 +97,7 @@ export function TruckCanvas() {
             far={4}
           />
         </Suspense>
-{/*
+        {/*
         <OrbitControls
           enableZoom={false}
           enablePan={false}

@@ -27,8 +27,8 @@ This repo follows strict rules when developing components:
 ## Code quality checks
 
 Run in this exact order after every change. A failure in any step blocks the next.
-1. `pnpm run lint`
-2. `pnpm run build`
+1. `pnpm format`
+2. `pnpm build`
 
 ## Code exploration (CodeGraph)
 

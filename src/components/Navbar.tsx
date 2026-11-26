@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+
 import { AuthButton } from "@/components/AuthButton";
 
 const HAS_PRIVY =
@@ -25,11 +26,17 @@ export function Navbar() {
           <Link href="#ruta" className="hover:text-[#0F3D2E] transition-colors">
             Cómo funciona
           </Link>
-          <Link href="#corredores" className="hover:text-[#0F3D2E] transition-colors">
-            Corredores
+          <Link
+            href="#nosotros"
+            className="hover:text-[#0F3D2E] transition-colors"
+          >
+            Sobre el protocolo
           </Link>
-          <Link href="#ruta" className="hover:text-[#0F3D2E] transition-colors">
-            Para gandoleros
+          <Link
+            href="#corredores"
+            className="hover:text-[#0F3D2E] transition-colors"
+          >
+            Corredores
           </Link>
         </nav>
 

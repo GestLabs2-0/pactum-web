@@ -3,6 +3,12 @@ export interface FreightStage {
   body: string;
 }
 
+export interface ProtocolPillar {
+  label: string;
+  title: string;
+  description: string;
+}
+
 export interface IconProps {
   className?: string;
 }

@@ -14,7 +14,8 @@ export function AuthButton() {
   }
 
   if (authenticated) {
-    const label = user?.email?.address ?? user?.wallet?.address?.slice(0, 6) ?? "Cuenta";
+    const label =
+      user?.email?.address ?? user?.wallet?.address?.slice(0, 6) ?? "Cuenta";
     return (
       <button
         type="button"
