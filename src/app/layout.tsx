@@ -23,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pactum Carga — Asegura los pagos de tus fletes",
+  title: "Pactum — Consola del Protocolo Comercial",
   description:
-    "Conectamos gandoleros con clientes garantizando pagos seguros en USDC y entregas responsables sobre Solana.",
+    "Crea marketplaces, registra proveedores y clientes, y prueba acuerdos con pago protegido en vivo.",
 };
 
 export default function RootLayout({
@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="es"
       className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[#F7F6F2] text-[#161B19] font-sans">
+      <body className="min-h-full bg-[#F6F8FA] text-[#0F172A] font-sans">
         <Providers>{children}</Providers>
       </body>
     </html>

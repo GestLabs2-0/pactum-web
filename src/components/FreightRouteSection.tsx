@@ -1,7 +1,12 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { useRef, useState } from "react";
 
 import { MiniTruckIcon } from "@/icons/MiniTruckIcon";
 import type { FreightStage } from "@/types/freight";
@@ -29,12 +34,22 @@ const STAGES: FreightStage[] = [
 
 export function FreightRouteSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start center", "end center"],
   });
 
   const truckY = useTransform(scrollYProgress, [0, 1], ["0%", "84%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextIndex = Math.min(
+      STAGES.length - 1,
+      Math.max(0, Math.floor(latest * STAGES.length)),
+    );
+    setActiveIndex(nextIndex);
+  });
 
   return (
     <section
@@ -81,19 +96,33 @@ export function FreightRouteSection() {
           </motion.div>
 
           <div className="space-y-10">
-            {STAGES.map((stage) => (
-              <article
-                key={stage.title}
-                className="bg-[#F7F6F2] border border-[#D8D4C8] p-7 md:p-8"
-              >
-                <h3 className="font-[family-name:var(--font-display)] text-xl md:text-2xl font-bold text-[#0F3D2E] mb-2.5">
-                  {stage.title}
-                </h3>
-                <p className="text-[#4A5550] text-base max-w-[65ch]">
-                  {stage.body}
-                </p>
-              </article>
-            ))}
+            {STAGES.map((stage, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <article
+                  key={stage.title}
+                  className={`border p-7 md:p-8 transition-all duration-300 ${
+                    isActive
+                      ? "bg-[#EEF4F1] border-[#0F3D2E] shadow-md scale-[1.01]"
+                      : "bg-[#F7F6F2] border-[#D8D4C8] opacity-75"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4 mb-2.5">
+                    <h3 className="font-[family-name:var(--font-display)] text-xl md:text-2xl font-bold text-[#0F3D2E]">
+                      {stage.title}
+                    </h3>
+                    {isActive && (
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#0F3D2E] text-[#F7F6F2] shrink-0">
+                        En ruta
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[#4A5550] text-base max-w-[65ch]">
+                    {stage.body}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

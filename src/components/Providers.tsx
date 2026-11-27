@@ -17,7 +17,7 @@ export function Providers({ children }: { children: ReactNode }) {
       config={{
         appearance: {
           theme: "light",
-          accentColor: "#0F3D2E",
+          accentColor: "#4F46E5",
         },
         loginMethods: ["email", "wallet", "google"],
         embeddedWallets: {

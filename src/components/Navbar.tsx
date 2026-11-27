@@ -10,46 +10,49 @@ const HAS_PRIVY =
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F6F2]/95 backdrop-blur-md border-b border-[#D8D4C8]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+    <header className="fixed top-4 inset-x-0 z-40 px-4 md:px-10 pointer-events-none">
+      <div className="pointer-events-auto max-w-5xl mx-auto h-14 px-5 flex items-center justify-between rounded-2xl bg-white/75 backdrop-blur-md border border-[#E3E8EE]/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-[family-name:var(--font-display)] font-extrabold text-xl tracking-wide text-[#161B19]"
+          className="flex items-center gap-2.5 font-[family-name:var(--font-display)] font-extrabold text-base sm:text-lg tracking-tight text-[#0F172A]"
         >
-          <span>PACTUM CARGA</span>
-          <span className="bg-[#0F3D2E] text-[#F7F6F2] font-mono text-[11px] font-semibold px-2 py-0.5">
-            GANDOLAS
+          <span>PACTUM</span>
+          <span className="bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-mono text-[10px] font-semibold px-2 py-0.5 rounded">
+            SANDBOX
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-[#4A5550]">
-          <Link href="#ruta" className="hover:text-[#0F3D2E] transition-colors">
-            Cómo funciona
+        <nav className="hidden md:flex items-center gap-7 text-sm text-[#475569]">
+          <Link
+            href="#consola"
+            className="hover:text-[#0F172A] transition-colors"
+          >
+            Consola
           </Link>
           <Link
-            href="#nosotros"
-            className="hover:text-[#0F3D2E] transition-colors"
+            href="#estado"
+            className="hover:text-[#0F172A] transition-colors"
           >
-            Sobre el protocolo
-          </Link>
-          <Link
-            href="#corredores"
-            className="hover:text-[#0F3D2E] transition-colors"
-          >
-            Corredores
+            Inspector
           </Link>
         </nav>
 
-        {HAS_PRIVY ? (
-          <AuthButton />
-        ) : (
-          <Link
-            href="#ruta"
-            className="bg-[#0F3D2E] hover:bg-[#14523E] text-[#F7F6F2] font-semibold px-5 py-2.5 text-sm transition-colors"
-          >
-            Publicar flete
-          </Link>
-        )}
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-[#059669] bg-[#ECFDF5]/90 border border-[#A7F3D0] px-2.5 py-1 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+            MODO PRUEBA
+          </span>
+          {HAS_PRIVY ? (
+            <AuthButton />
+          ) : (
+            <Link
+              href="#consola"
+              className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold px-4 py-1.5 text-sm rounded-lg transition-colors"
+            >
+              Probar protocolo
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );
