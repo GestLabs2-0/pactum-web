@@ -5,6 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 
 import { JuryStakePanel } from "@/components/disputes/JuryStakePanel";
+import {
+  useStakeJudge,
+  useUnstakeJudge,
+} from "@/hooks/contracts/useDisputeContracts";
 import { useWalletContext } from "@/hooks/useWallet";
 import { FALLBACK_DISPUTES_LIST, fetchDisputesList } from "@/lib/api/disputes";
 import type {
@@ -16,6 +20,8 @@ import type {
 
 export function DecentralizedDisputesBoard() {
   const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { stakeJudge } = useStakeJudge();
+  const { unstakeJudge } = useUnstakeJudge();
   const [disputes, setDisputes] = useState<DecentralizedDisputeSummary[]>(
     FALLBACK_DISPUTES_LIST,
   );
@@ -40,16 +46,20 @@ export function DecentralizedDisputesBoard() {
     return disputes.filter((item) => item.stage === filter);
   }, [disputes, filter]);
 
-  const handleToggleStake = () => {
-    setStats((prev) => {
-      const next = !prev.isRegistered;
-      toast.success(
-        next
-          ? "Stake de $200 USDC bloqueado. Elegible para sorteos."
-          : "Stake retirado del pool de jurados.",
-      );
-      return { ...prev, isRegistered: next, stakedUsdc: next ? 200 : 0 };
-    });
+  const handleToggleStake = async () => {
+    const next = !stats.isRegistered;
+    if (next) {
+      const res = await stakeJudge({ amountUsdc: 200 });
+      if (!res.status) return;
+    } else {
+      const res = await unstakeJudge({ amountUsdc: stats.stakedUsdc || 200 });
+      if (!res.status) return;
+    }
+    setStats((prev) => ({
+      ...prev,
+      isRegistered: next,
+      stakedUsdc: next ? 200 : 0,
+    }));
   };
 
   const handleVote = (pda: string, choice: JuryVoteChoice) => {

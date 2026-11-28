@@ -1,9 +1,11 @@
 "use client";
 
+import { address, isAddress } from "@solana/kit";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 import { DisputeChatPanel } from "@/components/disputes/DisputeChatPanel";
+import { useEscalateDispute } from "@/hooks/contracts/useDisputeContracts";
 import { useWalletContext } from "@/hooks/useWallet";
 import { buildFallbackDispute, fetchDisputeByPda } from "@/lib/api/disputes";
 import type {
@@ -20,6 +22,7 @@ const STAGES: { id: DisputeStage; label: string }[] = [
 
 export function DisputeDetailView({ pda }: { pda: string }) {
   const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { escalateDispute } = useEscalateDispute();
   const [dispute, setDispute] = useState<DisputeCase>(() =>
     buildFallbackDispute(pda),
   );
@@ -52,7 +55,11 @@ export function DisputeDetailView({ pda }: { pda: string }) {
     );
   };
 
-  const handleEscalate = () => {
+  const handleEscalate = async () => {
+    if (isAddress(dispute.pda)) {
+      const res = await escalateDispute({ disputePda: address(dispute.pda) });
+      if (!res.status) return;
+    }
     setDispute((prev) => ({ ...prev, stage: "JuryPool" }));
     toast.info("Disputa escalada al Jury Pool / Integrador del mercado.");
   };

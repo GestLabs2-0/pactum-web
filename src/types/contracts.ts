@@ -61,3 +61,29 @@ export interface ReviewCounterpartyParams {
   providerWallet?: Address;
   rating: number;
 }
+
+export interface OpenDisputeParams {
+  agreementPda: Address;
+  marketplacePda?: Address;
+  clientWallet?: Address;
+  providerWallet?: Address;
+}
+
+export interface EscalateDisputeParams {
+  disputePda: Address;
+  marketplacePda?: Address;
+  clientWallet?: Address;
+  providerWallet?: Address;
+}
+
+export interface StakeJudgeParams {
+  marketplacePda?: Address;
+  amountUsdc: number;
+  poolId?: number;
+  leafIndex?: number;
+}
+
+export interface UnstakeJudgeParams {
+  marketplacePda?: Address;
+  amountUsdc: number;
+}
