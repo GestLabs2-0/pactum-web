@@ -24,3 +24,9 @@ export interface IdentityPrivacyPillar {
   title: string;
   description: string;
 }
+
+export interface IntegratorBenefit {
+  label: string;
+  title: string;
+  description: string;
+}
