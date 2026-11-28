@@ -3,6 +3,10 @@ export interface ProtocolStep {
   title: string;
   description: string;
   routeLabel: string;
+  previewBadge: string;
+  previewTitle: string;
+  previewDetail: string;
+  previewAmount: string;
 }
 
 export interface ProtocolGuarantee {
@@ -17,6 +21,7 @@ export interface DisputeModeCard {
   title: string;
   description: string;
   bestFor: string;
+  flowSteps: string[];
 }
 
 export interface IdentityPrivacyPillar {
