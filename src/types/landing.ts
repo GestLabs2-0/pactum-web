@@ -1,3 +1,21 @@
+export type RolePerspective = "provider" | "client" | "jury";
+
+export interface RolePhase {
+  step: string;
+  title: string;
+  actionSummary: string;
+  onchainEffect: string;
+  vaultState: string;
+  actorAction: string;
+}
+
+export interface RoleFlowConfig {
+  id: RolePerspective;
+  label: string;
+  headline: string;
+  phases: RolePhase[];
+}
+
 export interface ProtocolStep {
   step: string;
   title: string;
