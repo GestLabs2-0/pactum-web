@@ -214,10 +214,18 @@ export function AgreementDetailView({ pda }: { pda: string }) {
           </p>
         )}
         {agreement.status === "Disputed" && (
-          <p className="text-sm text-[#DC2626]">
-            Acuerdo en disputa: fondos congelados mientras se negocia en P2P o
-            escala al jurado/árbitro.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-[#DC2626]">
+              Acuerdo en disputa: fondos congelados mientras se negocia en P2P o
+              escala al jurado/árbitro.
+            </p>
+            <Link
+              href={`/disputes/${agreement.pda}`}
+              className="bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold px-4 py-2 rounded-lg"
+            >
+              Abrir zona de disputa →
+            </Link>
+          </div>
         )}
       </section>
     </div>
