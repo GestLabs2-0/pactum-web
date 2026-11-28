@@ -1,6 +1,5 @@
-import { ConsoleHero } from "@/components/ConsoleHero";
-import { Navbar } from "@/components/Navbar";
-import { PactumConsole } from "@/components/PactumConsole";
+import { ConsoleHero } from "@/components/console/ConsoleHero";
+import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
   return (
@@ -8,12 +7,11 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <ConsoleHero />
-        <PactumConsole />
       </main>
       <footer className="border-t border-[#E3E8EE] bg-white py-6 px-6 md:px-10 text-xs font-mono text-[#64748B]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-4">
-          <span>PACTUM · CONSOLA DEL PROTOCOLO</span>
-          <span>MARKETPLACES · ROLES PORTABLES · ESCROW Y DISPUTAS P2P</span>
+          <span>PACTUM · PROTOCOLO DE ESCROW Y REPUTACIÓN</span>
+          <span>MARKETPLACES · ROLES PORTABLES · DISPUTAS P2P</span>
         </div>
       </footer>
     </div>
