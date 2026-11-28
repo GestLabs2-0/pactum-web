@@ -7,7 +7,7 @@ import type { DisputeModeCard } from "@/types/landing";
 
 const DISPUTE_MODES: DisputeModeCard[] = [
   {
-    mode: "JURADO DESCENTRALIZADO",
+    mode: "Jurado Descentralizado",
     badge: "Inspirado en Kleros",
     title: "Pool de jurados con incentivos on-chain",
     description:
@@ -15,14 +15,14 @@ const DISPUTE_MODES: DisputeModeCard[] = [
     bestFor:
       "Mercados abiertos y servicios digitales sin fricción regulatoria.",
     flowSteps: [
-      "1. Disputa abierta",
-      "2. Acuerdo P2P (24h)",
-      "3. Sorteo de jurados",
-      "4. Votación y liberación",
+      "Disputa abierta",
+      "Acuerdo P2P (24h)",
+      "Sorteo de jurados",
+      "Votación y liberación",
     ],
   },
   {
-    mode: "ÁRBITRO REGULADO",
+    mode: "Árbitro Regulado",
     badge: "Responsabilidad legal",
     title: "Empresas y entidades auditables",
     description:
@@ -30,14 +30,14 @@ const DISPUTE_MODES: DisputeModeCard[] = [
     bestFor:
       "Logística, comercio regulado y contratos con respaldo empresarial.",
     flowSteps: [
-      "1. Disputa abierta",
-      "2. Acuerdo P2P (24h)",
-      "3. Revisión por entidad",
-      "4. Resolución auditable",
+      "Disputa abierta",
+      "Acuerdo P2P (24h)",
+      "Revisión por entidad",
+      "Resolución auditable",
     ],
   },
   {
-    mode: "MODELO HÍBRIDO",
+    mode: "Modelo Híbrido",
     badge: "Lo mejor de ambos mundos",
     title: "Acuerdo P2P, jurado y respaldo institucional",
     description:
@@ -45,10 +45,10 @@ const DISPUTE_MODES: DisputeModeCard[] = [
     bestFor:
       "Mercados que requieren escala abierta sin perder responsabilidad legal.",
     flowSteps: [
-      "1. Negociación P2P",
-      "2. Pool de jurados",
-      "3. Respaldo empresa regulada",
-      "4. Liquidación final",
+      "Negociación P2P",
+      "Pool de jurados",
+      "Empresa regulada",
+      "Liquidación final",
     ],
   },
 ];
@@ -70,12 +70,9 @@ export function HybridDisputesSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-[#818CF8] uppercase">
-              Sistema de disputas híbrido
-            </span>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mt-2">
-              Inspirado en Kleros, diseñado para mercados con responsabilidad
-              real.
+            <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-white">
+              Disputas inspiradas en Kleros, con respaldo para mercados
+              regulados.
             </h2>
           </div>
           <p className="lg:col-span-5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
@@ -93,9 +90,9 @@ export function HybridDisputesSection() {
                 key={item.mode}
                 type="button"
                 onClick={() => setSelected(idx)}
-                className={`px-4 py-2.5 rounded-lg font-mono text-xs font-semibold transition-all cursor-pointer border ${
+                className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                   active
-                    ? "bg-[#4F46E5] border-[#6366F1] text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)]"
+                    ? "bg-[#4F46E5] border-[#6366F1] text-white shadow-[0_8px_24px_-6px_rgba(79,70,229,0.5)]"
                     : "bg-[#1E293B]/70 border-[#334155] text-[#CBD5E1] hover:border-[#64748B]"
                 }`}
               >
@@ -108,15 +105,15 @@ export function HybridDisputesSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={current.mode}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="rounded-2xl bg-[#1E293B]/75 border border-[#334155] p-7 sm:p-9"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="rounded-2xl bg-[#1E293B]/70 border border-[#334155] p-7 sm:p-9 space-y-8"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-3">
-                <span className="inline-block font-mono text-[11px] text-[#34D399] bg-[#064E3B]/70 border border-[#065F46] px-2.5 py-0.5 rounded">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 space-y-2.5">
+                <span className="inline-block font-mono text-[11px] text-[#34D399]">
                   {current.badge}
                 </span>
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white">
@@ -125,21 +122,24 @@ export function HybridDisputesSection() {
                 <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                   {current.description}
                 </p>
-                <p className="text-xs font-mono text-[#94A3B8] pt-2">
-                  Ideal para: {current.bestFor}
-                </p>
               </div>
+              <div className="lg:col-span-5 lg:text-right text-xs font-mono text-[#94A3B8]">
+                Ideal para: {current.bestFor}
+              </div>
+            </div>
 
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {current.flowSteps.map((step) => (
-                  <div
-                    key={step}
-                    className="rounded-xl bg-[#0F172A]/80 border border-[#334155] px-4 py-3.5 font-mono text-xs text-[#E2E8F0]"
-                  >
-                    {step}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#334155]">
+              {current.flowSteps.map((step, idx) => (
+                <div key={step} className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+                    <span className="font-mono text-[11px] text-[#94A3B8]">
+                      ETAPA 0{idx + 1}
+                    </span>
                   </div>
-                ))}
-              </div>
+                  <div className="text-sm font-semibold text-white">{step}</div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </AnimatePresence>
