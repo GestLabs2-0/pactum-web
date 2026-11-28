@@ -10,13 +10,16 @@ importers:
     dependencies:
       '@privy-io/react-auth':
         specifier: ^3.52.1
-        version: 3.52.1(@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@5.9.3)))(@solana/kit@8.6.0(typescript@5.9.3))(@stripe/stripe-js@1.54.2)(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
+        version: 3.52.1(@solana-program/memo@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@5.9.3)))(@solana/kit@8.6.0(typescript@5.9.3))(@stripe/stripe-js@1.54.2)(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(three@0.187.0))(@types/react@19.3.3)(@types/three@0.187.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(three@0.187.0)
       '@react-three/fiber':
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(three@0.187.0)
+      '@solana-program/memo':
+        specifier: ^0.16.0
+        version: 0.16.0(@solana/kit@8.6.0(typescript@5.9.3))
       '@solana/kit':
         specifier: ^8.6.0
         version: 8.6.0(typescript@5.9.3)
@@ -38,6 +41,9 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      sileo:
+        specifier: ^0.1.6
+        version: 0.1.6(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       three:
         specifier: ^0.187.0
         version: 0.187.0
@@ -883,6 +889,11 @@ packages:
 
   '@simplewebauthn/browser@13.3.0':
     resolution: {integrity: sha512-BE/UWv6FOToAdVk0EokzkqQQDOWtNydYlY6+OrmiZ5SCNmb41VehttboTetUM3T/fr6EAFYVXjz4My2wg230rQ==}
+
+  '@solana-program/memo@0.16.0':
+    resolution: {integrity: sha512-6lFy3qfJ/kWfvnc3rI5goHDLdQdWp1BSdK3Dyi00RnEqvkGGtxr2fHYqU70wwdU6EhMjViFwh5YNqHIFmKD/3w==}
+    peerDependencies:
+      '@solana/kit': ^8.5.0
 
   '@solana-program/system@0.14.1':
     resolution: {integrity: sha512-K6ZiIrAKoJAfcwfUdsoFvfSAxeRJaRrV7BPFTJvUVRS4m3zszN+nLcdaNMMe2F1/zTriZqC+xh+Kgw6ziGUqpQ==}
@@ -2459,6 +2470,20 @@ packages:
     resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
     engines: {node: '>= 6'}
 
+  framer-motion@12.43.0:
+    resolution: {integrity: sha512-1eaL3RvR/kAlbG7UYcpMptEyzPoENO0c6w7ZnB3/hh2vSAz/6uGAFn6fdoqTBguNstf3MsFhJHsD/0DHiclG+g==}
+    peerDependencies:
+      '@emotion/is-prop-valid': '*'
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@emotion/is-prop-valid':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+
   framer-motion@14.14.0:
     resolution: {integrity: sha512-fidRX0VzkZdA9OovFiBSzJtt9/jLcJpna78Z+KCqQQZIWoIpN3tOhEXAhhAw/FObUUh+o3Y18yx1F4BP0mVJ8Q==}
     peerDependencies:
@@ -3004,11 +3029,31 @@ packages:
       typescript:
         optional: true
 
+  motion-dom@12.43.0:
+    resolution: {integrity: sha512-azKON4d9S65PEoFUiQTMTgPheEmzf2QngdRc50AKfJp9Q9mmcBVw22c8eMq9k8kxOFHdL7+WZY7N/5F/lwiDag==}
+
   motion-dom@14.14.0:
     resolution: {integrity: sha512-IAxcKhYkuQA2W0Tlx1AvVgImfqEoF3/t3IovbPQJlYkefmGsmrXjn967lMII5VmFmLpQEab4+ZkHo/ijJ4Esig==}
 
+  motion-utils@12.39.0:
+    resolution: {integrity: sha512-8nadJAJjTtqRkmRF36FoJTrywK9nnFmnPwnSMyxaOCU7GDjN9RTMJIxx9De8ErM+vpPhMccr/6fo5WciyQLnMQ==}
+
   motion-utils@14.7.0:
     resolution: {integrity: sha512-woO0/Nb7ys75f94fjvQi/6leiHGvZUYkeHUPEZ3vxsV+9OpEVhkxp01x8MlRwX0zt31EqgXsKDAoBoJLC148Tw==}
+
+  motion@12.43.0:
+    resolution: {integrity: sha512-BQgQbSa9Hn3/mtbib0MK53y6JSANa+YKUKlaYnWzAVDH424RYQ5LVpV3pNiWH00BA2z4ojsSdMzqT7g2FQwjuQ==}
+    peerDependencies:
+      '@emotion/is-prop-valid': '*'
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@emotion/is-prop-valid':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   motion@14.14.0:
     resolution: {integrity: sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ==}
@@ -3487,6 +3532,12 @@ packages:
   side-channel@1.1.1:
     resolution: {integrity: sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==}
     engines: {node: '>= 0.4'}
+
+  sileo@0.1.6:
+    resolution: {integrity: sha512-a1IIJ72BMskiXfbWlO+eTWu1yxz7wQtFIW7SvyaAax0WHqPi/WUsQH9yKvbWo2dDSxel4LdGRLYLzJCIIE6eHA==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
 
   slow-redact@0.3.2:
     resolution: {integrity: sha512-MseHyi2+E/hBRqdOi5COy6wZ7j7DxXRz9NkseavNYSvvWC06D8a5cidVZX3tcG5eCW3NIyVU4zT63hw0Q486jw==}
@@ -4120,15 +4171,15 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@base-org/account@1.1.1(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@base-org/account@1.1.1(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
       '@noble/hashes': 1.4.0
       clsx: 1.2.1
       eventemitter3: 5.0.1
       idb-keyval: 6.2.1
-      ox: 0.6.9(typescript@5.9.3)(zod@4.6.7)
+      ox: 0.6.9(typescript@5.9.3)(zod@3.25.76)
       preact: 10.24.2
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
       zustand: 5.0.3(@types/react@19.3.3)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
     transitivePeerDependencies:
       - '@types/react'
@@ -4141,16 +4192,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@base-org/account@2.4.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@base-org/account@2.4.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
       '@coinbase/cdp-sdk': 1.62.0(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(typescript@5.9.3)
       '@noble/hashes': 1.4.0
       clsx: 1.2.1
       eventemitter3: 5.0.1
       idb-keyval: 6.2.1
-      ox: 0.6.9(typescript@5.9.3)(zod@4.6.7)
+      ox: 0.6.9(typescript@5.9.3)(zod@3.25.76)
       preact: 10.24.2
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
       zustand: 5.0.3(@types/react@19.3.3)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
     transitivePeerDependencies:
       - '@types/react'
@@ -4633,9 +4684,9 @@ snapshots:
 
   '@privy-io/api-types@0.25.0': {}
 
-  '@privy-io/are-addresses-equal@0.0.18(typescript@5.9.3)(zod@4.6.7)':
+  '@privy-io/are-addresses-equal@0.0.18(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -4649,18 +4700,18 @@ snapshots:
     dependencies:
       '@scure/base': 1.2.6
 
-  '@privy-io/ethereum@0.2.7(viem@2.57.17(typescript@5.9.3)(zod@4.6.7))':
+  '@privy-io/ethereum@0.2.7(viem@2.57.17(typescript@5.9.3)(zod@3.25.76))':
     dependencies:
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
 
-  '@privy-io/js-sdk-core@0.81.0(typescript@5.9.3)(viem@2.57.17(typescript@5.9.3)(zod@4.6.7))(zod@4.6.7)':
+  '@privy-io/js-sdk-core@0.81.0(typescript@5.9.3)(viem@2.57.17(typescript@5.9.3)(zod@3.25.76))(zod@3.25.76)':
     dependencies:
       '@privy-io/api-base': 2.1.1
       '@privy-io/api-types': 0.25.0
-      '@privy-io/are-addresses-equal': 0.0.18(typescript@5.9.3)(zod@4.6.7)
+      '@privy-io/are-addresses-equal': 0.0.18(typescript@5.9.3)(zod@3.25.76)
       '@privy-io/chains': 1.0.0
       '@privy-io/encoding': 0.4.0
-      '@privy-io/ethereum': 0.2.7(viem@2.57.17(typescript@5.9.3)(zod@4.6.7))
+      '@privy-io/ethereum': 0.2.7(viem@2.57.17(typescript@5.9.3)(zod@3.25.76))
       '@privy-io/routes': 0.5.3
       '@privy-io/std': 0.0.2
       '@scure/base': 1.2.6
@@ -4672,7 +4723,7 @@ snapshots:
       libphonenumber-js: 1.13.17
       set-cookie-parser: 2.7.3
     optionalDependencies:
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -4682,9 +4733,9 @@ snapshots:
 
   '@privy-io/popup@0.0.6': {}
 
-  '@privy-io/react-auth@3.52.1(@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@5.9.3)))(@solana/kit@8.6.0(typescript@5.9.3))(@stripe/stripe-js@1.54.2)(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@privy-io/react-auth@3.52.1(@solana-program/memo@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@5.9.3)))(@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@5.9.3)))(@solana/kit@8.6.0(typescript@5.9.3))(@stripe/stripe-js@1.54.2)(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@base-org/account': 1.1.1(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
+      '@base-org/account': 1.1.1(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@coinbase/wallet-sdk': 4.3.2
       '@floating-ui/react': 0.26.28(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -4694,11 +4745,11 @@ snapshots:
       '@marsidev/react-turnstile': 1.6.3(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@privy-io/api-base': 2.1.1
       '@privy-io/api-types': 0.25.0
-      '@privy-io/are-addresses-equal': 0.0.18(typescript@5.9.3)(zod@4.6.7)
+      '@privy-io/are-addresses-equal': 0.0.18(typescript@5.9.3)(zod@3.25.76)
       '@privy-io/chains': 1.0.0
       '@privy-io/encoding': 0.4.0
-      '@privy-io/ethereum': 0.2.7(viem@2.57.17(typescript@5.9.3)(zod@4.6.7))
-      '@privy-io/js-sdk-core': 0.81.0(typescript@5.9.3)(viem@2.57.17(typescript@5.9.3)(zod@4.6.7))(zod@4.6.7)
+      '@privy-io/ethereum': 0.2.7(viem@2.57.17(typescript@5.9.3)(zod@3.25.76))
+      '@privy-io/js-sdk-core': 0.81.0(typescript@5.9.3)(viem@2.57.17(typescript@5.9.3)(zod@3.25.76))(zod@3.25.76)
       '@privy-io/popup': 0.0.6
       '@privy-io/routes': 0.5.3
       '@privy-io/urls': 0.0.6
@@ -4707,8 +4758,8 @@ snapshots:
       '@stripe/crypto': 1.1.3(@stripe/stripe-js@1.54.2)
       '@tanstack/react-virtual': 3.14.28(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@wallet-standard/app': 1.1.1
-      '@walletconnect/ethereum-provider': 2.26.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
-      '@walletconnect/universal-provider': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/ethereum-provider': 2.26.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
+      '@walletconnect/universal-provider': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       '@x402/core': 2.32.0
       '@x402/evm': 2.32.0(typescript@5.9.3)
       eventemitter3: 5.0.4
@@ -4727,9 +4778,10 @@ snapshots:
       styled-components: 6.7.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       stylis: 4.4.0
       tinycolor2: 1.6.0
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
       zustand: 5.1.0(@types/react@19.3.3)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
     optionalDependencies:
+      '@solana-program/memo': 0.16.0(@solana/kit@8.6.0(typescript@5.9.3))
       '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@5.9.3))
       '@solana-program/token': 0.16.1(@solana/kit@8.6.0(typescript@5.9.3))
       '@solana/kit': 8.6.0(typescript@5.9.3)
@@ -4866,11 +4918,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-common@1.8.19(typescript@5.9.3)(zod@4.6.7)':
+  '@reown/appkit-common@1.8.19(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       big.js: 6.2.2
       dayjs: 1.11.13
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -4878,13 +4930,13 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-controllers@1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)':
+  '@reown/appkit-controllers@1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.19(typescript@5.9.3)
-      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.0)
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -4914,12 +4966,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-pay@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@reown/appkit-pay@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)
       lit: 3.3.0
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.0)
     transitivePeerDependencies:
@@ -4964,13 +5016,13 @@ snapshots:
     dependencies:
       buffer: 6.0.3
 
-  '@reown/appkit-scaffold-ui@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)':
+  '@reown/appkit-scaffold-ui@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-pay': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-pay': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.19(typescript@5.9.3)
       lit: 3.3.0
     transitivePeerDependencies:
@@ -5012,11 +5064,11 @@ snapshots:
       - valtio
       - zod
 
-  '@reown/appkit-ui@1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)':
+  '@reown/appkit-ui@1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@phosphor-icons/webcomponents': 2.1.5
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.19(typescript@5.9.3)
       lit: 3.3.0
       qrcode: 1.5.3
@@ -5049,21 +5101,21 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-utils@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)':
+  '@reown/appkit-utils@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.19
       '@reown/appkit-wallet': 1.8.19(typescript@5.9.3)
       '@wallet-standard/wallet': 1.1.0
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.0)
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     optionalDependencies:
-      '@base-org/account': 2.4.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
-      '@safe-global/safe-apps-provider': 0.18.6(typescript@5.9.3)(zod@4.6.7)
-      '@safe-global/safe-apps-sdk': 9.1.0(typescript@5.9.3)(zod@4.6.7)
+      '@base-org/account': 2.4.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
+      '@safe-global/safe-apps-provider': 0.18.6(typescript@5.9.3)(zod@3.25.76)
+      '@safe-global/safe-apps-sdk': 9.1.0(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -5114,21 +5166,21 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@reown/appkit@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@reown/appkit@1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-pay': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
+      '@reown/appkit-common': 1.8.19(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-pay': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.19
-      '@reown/appkit-scaffold-ui': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@4.6.7)
+      '@reown/appkit-scaffold-ui': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.3.3)(react@19.3.0)(typescript@5.9.3)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.0))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.19(typescript@5.9.3)
-      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       bs58: 6.0.0
       semver: 7.7.2
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.0)
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     optionalDependencies:
       '@lit/react': 1.0.8(@types/react@19.3.3)
     transitivePeerDependencies:
@@ -5171,9 +5223,9 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@safe-global/safe-apps-provider@0.18.6(typescript@5.9.3)(zod@4.6.7)':
+  '@safe-global/safe-apps-provider@0.18.6(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      '@safe-global/safe-apps-sdk': 9.1.0(typescript@5.9.3)(zod@4.6.7)
+      '@safe-global/safe-apps-sdk': 9.1.0(typescript@5.9.3)(zod@3.25.76)
       events: 3.3.0
     transitivePeerDependencies:
       - bufferutil
@@ -5183,10 +5235,10 @@ snapshots:
       - zod
     optional: true
 
-  '@safe-global/safe-apps-sdk@9.1.0(typescript@5.9.3)(zod@4.6.7)':
+  '@safe-global/safe-apps-sdk@9.1.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@safe-global/safe-gateway-typescript-sdk': 3.23.1
-      viem: 2.57.17(typescript@5.9.3)(zod@4.6.7)
+      viem: 2.57.17(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -5212,6 +5264,10 @@ snapshots:
       '@scure/base': 1.2.6
 
   '@simplewebauthn/browser@13.3.0': {}
+
+  '@solana-program/memo@0.16.0(@solana/kit@8.6.0(typescript@5.9.3))':
+    dependencies:
+      '@solana/kit': 8.6.0(typescript@5.9.3)
 
   '@solana-program/system@0.14.1(@solana/kit@8.6.0(typescript@5.9.3))':
     dependencies:
@@ -6060,7 +6116,7 @@ snapshots:
     dependencies:
       '@wallet-standard/base': 1.1.1
 
-  '@walletconnect/core@2.23.7(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/core@2.23.7(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
@@ -6074,7 +6130,7 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.44.0
       events: 3.3.0
@@ -6104,7 +6160,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/core@2.26.0(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/core@2.26.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
@@ -6118,7 +6174,7 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.26.0
-      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.45.1
       events: 3.3.0
@@ -6152,14 +6208,14 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/ethereum-provider@2.26.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)':
+  '@walletconnect/ethereum-provider@2.26.0(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)':
     dependencies:
-      '@reown/appkit': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@4.6.7)
+      '@reown/appkit': 1.8.19(@types/react@19.3.3)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(react@19.3.0)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.0))(zod@3.25.76)
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/keyvaluestorage': 1.1.1
       '@walletconnect/types': 2.26.0
-      '@walletconnect/universal-provider': 2.26.0(typescript@5.9.3)(zod@4.6.7)
-      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.26.0(typescript@5.9.3)(zod@3.25.76)
+      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -6292,16 +6348,16 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/sign-client@2.23.7(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.23.7(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      '@walletconnect/core': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/core': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -6328,14 +6384,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/sign-client@2.26.0(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.26.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      '@walletconnect/core': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/core': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
       '@walletconnect/types': 2.26.0
-      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -6424,7 +6480,7 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@walletconnect/universal-provider@2.23.7(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/universal-provider@2.23.7(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
@@ -6433,9 +6489,9 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/keyvaluestorage': 1.1.1
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/types': 2.23.7
-      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.23.7(typescript@5.9.3)(zod@3.25.76)
       es-toolkit: 1.44.0
       events: 3.3.0
     transitivePeerDependencies:
@@ -6464,7 +6520,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/universal-provider@2.26.0(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/universal-provider@2.26.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
@@ -6473,9 +6529,9 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/keyvaluestorage': 1.1.1
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       '@walletconnect/types': 2.26.0
-      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.0(typescript@5.9.3)(zod@3.25.76)
       es-toolkit: 1.45.1
       events: 3.3.0
     transitivePeerDependencies:
@@ -6504,7 +6560,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/utils@2.23.7(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/utils@2.23.7(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -6523,7 +6579,7 @@ snapshots:
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
       detect-browser: 5.3.0
-      ox: 0.9.3(typescript@5.9.3)(zod@4.6.7)
+      ox: 0.9.3(typescript@5.9.3)(zod@3.25.76)
       uint8arrays: 3.1.1
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -6548,7 +6604,7 @@ snapshots:
       - uploadthing
       - zod
 
-  '@walletconnect/utils@2.26.0(typescript@5.9.3)(zod@4.6.7)':
+  '@walletconnect/utils@2.26.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -6566,7 +6622,7 @@ snapshots:
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
       detect-browser: 5.3.0
-      ox: 0.9.3(typescript@5.9.3)(zod@4.6.7)
+      ox: 0.9.3(typescript@5.9.3)(zod@3.25.76)
       uint8arrays: 3.1.1
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -6630,17 +6686,16 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
       zod: 3.25.76
-    optional: true
 
   abitype@1.2.3(typescript@5.9.3)(zod@4.6.7):
     optionalDependencies:
       typescript: 5.9.3
       zod: 4.6.7
 
-  abitype@1.3.0(typescript@5.9.3)(zod@4.6.7):
+  abitype@1.3.0(typescript@5.9.3)(zod@3.25.76):
     optionalDependencies:
       typescript: 5.9.3
-      zod: 4.6.7
+      zod: 3.25.76
 
   abort-controller@3.0.0:
     dependencies:
@@ -7439,6 +7494,16 @@ snapshots:
       mime-types: 2.1.35
     optional: true
 
+  framer-motion@12.43.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+    dependencies:
+      motion-dom: 12.43.0
+      motion-utils: 12.39.0
+      tslib: 2.9.1
+    optionalDependencies:
+      '@emotion/is-prop-valid': 1.4.0
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
   framer-motion@14.14.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
       motion-dom: 14.14.0
@@ -7954,11 +8019,26 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
+  motion-dom@12.43.0:
+    dependencies:
+      motion-utils: 12.39.0
+
   motion-dom@14.14.0:
     dependencies:
       motion-utils: 14.7.0
 
+  motion-utils@12.39.0: {}
+
   motion-utils@14.7.0: {}
+
+  motion@12.43.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+    dependencies:
+      framer-motion: 12.43.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      tslib: 2.9.1
+    optionalDependencies:
+      '@emotion/is-prop-valid': 1.4.0
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
 
   motion@14.14.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
@@ -8121,7 +8201,6 @@ snapshots:
       typescript: 5.9.3
     transitivePeerDependencies:
       - zod
-    optional: true
 
   ox@0.14.63(typescript@5.9.3)(zod@4.6.7):
     dependencies:
@@ -8138,21 +8217,21 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  ox@0.6.9(typescript@5.9.3)(zod@4.6.7):
+  ox@0.6.9(typescript@5.9.3)(zod@3.25.76):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.3.0(typescript@5.9.3)(zod@4.6.7)
+      abitype: 1.3.0(typescript@5.9.3)(zod@3.25.76)
       eventemitter3: 5.0.1
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
       - zod
 
-  ox@0.9.3(typescript@5.9.3)(zod@4.6.7):
+  ox@0.9.3(typescript@5.9.3)(zod@3.25.76):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -8160,7 +8239,7 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.3.0(typescript@5.9.3)(zod@4.6.7)
+      abitype: 1.3.0(typescript@5.9.3)(zod@3.25.76)
       eventemitter3: 5.0.1
     optionalDependencies:
       typescript: 5.9.3
@@ -8540,6 +8619,14 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
+  sileo@0.1.6(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+    dependencies:
+      motion: 12.43.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+    transitivePeerDependencies:
+      - '@emotion/is-prop-valid'
+
   slow-redact@0.3.2: {}
 
   sonic-boom@3.8.1:
@@ -8910,7 +8997,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
       - zod
-    optional: true
 
   viem@2.57.17(typescript@5.9.3)(zod@4.6.7):
     dependencies:
