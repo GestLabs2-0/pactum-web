@@ -1,177 +1,201 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
+import { motion } from "motion/react";
 import { useState } from "react";
 
-import type { ProtocolStep } from "@/types/landing";
+type SimStage =
+  | "offer"
+  | "funded"
+  | "accepted"
+  | "submitted"
+  | "completed"
+  | "disputed";
 
-const STEPS: ProtocolStep[] = [
-  {
-    step: "01",
-    title: "Conecta tu cuenta con Privy",
-    description:
-      "Inicia sesión con correo, Google o wallet. Privy crea automáticamente una wallet Solana embebida lista para firmar sin extensiones.",
-    routeLabel: "Privy Auth",
-    previewBadge: "SESIÓN ACTIVA",
-    previewTitle: "Wallet Solana embebida lista",
-    previewDetail: "0x7F9c…3A21 · Gas y firma gestionados desde el navegador.",
-    previewAmount: "0.00 SOL requeridos para iniciar",
-  },
-  {
-    step: "02",
-    title: "Crea o elige un mercado",
-    description:
-      "Explora mercados activos o lanza uno propio definiendo su modo de resolución de disputas y requisitos de verificación.",
-    routeLabel: "/marketplaces",
-    previewBadge: "MERCADO ACTIVO",
-    previewTitle: "Logística & Servicios B2B",
-    previewDetail: "Modo: Híbrido · KYC con Solana Attestation Service",
-    previewAmount: "Fee jurado mín: 25 USDC",
-  },
-  {
-    step: "03",
-    title: "Registra tu rol e identidad",
-    description:
-      "Activa tu perfil de Proveedor o Cliente. Si el mercado exige KYC, la validación se emite con attestations de Didit o Sumsub.",
-    routeLabel: "SAS · Cliente · Proveedor",
-    previewBadge: "ATTESTATION VERIFICADO",
-    previewTitle: "Rol Cliente + Proveedor habilitado",
-    previewDetail: "Hash privado en SAS · Sin datos personales públicos",
-    previewAmount: "Reputación: 5.0 ★ (portable)",
-  },
-  {
-    step: "04",
-    title: "Busca, financia y liquida",
-    description:
-      "Filtra ofertas disponibles, deposita el monto en escrow USDC y libera el pago al aprobar el entregable final.",
-    routeLabel: "/agreements",
-    previewBadge: "ESCROW PROTEGIDO",
-    previewTitle: "Acuerdo #402 · En bóveda PDA",
-    previewDetail: "Pending → Funded → Submitted → Completed",
-    previewAmount: "1,250.00 USDC bloqueados",
-  },
-];
+const STAGE_LABEL: Record<SimStage, string> = {
+  offer: "1. Oferta publicada",
+  funded: "2. Financiado por Cliente",
+  accepted: "3. Aceptado con bono del Proveedor",
+  submitted: "4. Entregable enviado",
+  completed: "5. Completado y liquidado",
+  disputed: "Disputa abierta (P2P / Híbrida)",
+};
 
 export function ProtocolExplanationSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = STEPS[activeIndex];
+  const [stage, setStage] = useState<SimStage>("offer");
+
+  const clientBalance = stage === "offer" ? 1500 : 500;
+  const escrowBalance =
+    stage === "offer"
+      ? 0
+      : stage === "funded"
+        ? 1000
+        : stage === "completed"
+          ? 0
+          : 1100;
+  const providerBalance =
+    stage === "offer" || stage === "funded"
+      ? 200
+      : stage === "completed"
+        ? 1200
+        : 100;
 
   return (
     <section
       id="como-funciona"
-      className="relative overflow-hidden bg-[#F6F8FA] border-b border-[#E3E8EE] py-20 md:py-28"
+      className="bg-[#F6F8FA] border-b border-[#E3E8EE] py-20 md:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#4F46E5]/10 blur-3xl"
-      />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-10 relative">
-        <div className="max-w-2xl mb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="max-w-2xl mb-10">
           <span className="font-mono text-[11px] font-semibold tracking-wider text-[#4F46E5] uppercase">
-            Cómo usar Pactum
+            Simulador de acuerdo
           </span>
           <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] mt-2">
-            Del mercado al acuerdo financiado, paso a paso.
+            Prueba cómo se mueve el dinero paso a paso.
           </h2>
+          <p className="text-sm sm:text-base text-[#475569] mt-2">
+            Ejemplo: un servicio de{" "}
+            <strong className="text-[#0F172A]">1,000 USDC</strong> con un bono
+            de garantía del proveedor de{" "}
+            <strong className="text-[#0F172A]">100 USDC</strong>. Haz clic en
+            cada acción para ver cómo protege Pactum a ambas partes.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 space-y-3">
-            {STEPS.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`w-full text-left relative rounded-xl p-5 border transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-white border-[#C7D2FE] shadow-[0_12px_32px_rgba(79,70,229,0.08)]"
-                      : "bg-white/60 border-[#E3E8EE] hover:bg-white"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono text-xs font-semibold text-[#4F46E5]">
-                      {item.step} · {item.title}
-                    </span>
-                    <span className="font-mono text-[11px] text-[#64748B]">
-                      {item.routeLabel}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#475569] leading-relaxed">
-                    {item.description}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="lg:col-span-6 lg:sticky lg:top-24">
-            <div className="rounded-2xl bg-[#0F172A] text-white p-7 sm:p-8 border border-[#1E293B] shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
-              <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#1E293B]">
-                <span className="font-mono text-[11px] text-[#94A3B8]">
-                  VISTA EN VIVO DEL PROTOCOLO
-                </span>
-                <span className="font-mono text-[11px] font-semibold text-[#34D399] bg-[#064E3B]/70 border border-[#065F46] px-2.5 py-0.5 rounded-full">
-                  {current.previewBadge}
-                </span>
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.step}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  className="py-6 space-y-4"
-                >
-                  <div className="font-mono text-xs text-[#818CF8]">
-                    PASO {current.step} DE 04
-                  </div>
-                  <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white">
-                    {current.previewTitle}
-                  </h3>
-                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                    {current.previewDetail}
-                  </p>
-                  <div className="rounded-xl bg-[#1E293B]/90 border border-[#334155] p-4 flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#94A3B8]">
-                      Estado / Monto
-                    </span>
-                    <span className="font-mono text-sm font-semibold text-white">
-                      {current.previewAmount}
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="pt-5 border-t border-[#1E293B] flex items-center justify-between">
-                <div className="flex gap-1.5">
-                  {STEPS.map((step, idx) => (
-                    <button
-                      key={step.step}
-                      type="button"
-                      aria-label={`Ir al paso ${step.step}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === activeIndex
-                          ? "w-7 bg-[#4F46E5]"
-                          : "w-2 bg-[#334155]"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <Link
-                  href="/marketplaces"
-                  className="text-xs font-semibold text-[#818CF8] hover:text-white transition-colors"
-                >
-                  Probar en mercados →
-                </Link>
+        <div className="rounded-2xl bg-[#0F172A] text-white p-6 sm:p-8 border border-[#1E293B] shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#1E293B]">
+            <div>
+              <span className="font-mono text-[11px] text-[#94A3B8]">
+                ESTADO ACTUAL DEL ACUERDO
+              </span>
+              <div className="font-[family-name:var(--font-display)] text-lg font-bold text-white mt-0.5">
+                {STAGE_LABEL[stage]}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setStage("offer")}
+              className="font-mono text-xs text-[#CBD5E1] hover:text-white border border-[#334155] px-3 py-1.5 rounded-lg cursor-pointer"
+            >
+              Reiniciar simulación
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 py-6">
+            <div className="rounded-xl bg-[#1E293B]/80 border border-[#334155] p-5">
+              <div className="font-mono text-[11px] text-[#94A3B8]">
+                CLIENTE
+              </div>
+              <motion.div
+                key={`client-${clientBalance}`}
+                initial={{ scale: 0.96, opacity: 0.6 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="font-mono text-2xl font-bold text-white mt-1"
+              >
+                ${clientBalance.toLocaleString()} USDC
+              </motion.div>
+              <p className="text-xs text-[#94A3B8] mt-1">
+                {stage === "offer"
+                  ? "Listo para contratar la oferta."
+                  : "Depositó $1,000 en escrow."}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-[#4F46E5]/15 border border-[#6366F1]/60 p-5">
+              <div className="font-mono text-[11px] text-[#A5B4FC]">
+                BÓVEDA ESCROW (ON-CHAIN)
+              </div>
+              <motion.div
+                key={`escrow-${escrowBalance}`}
+                initial={{ scale: 0.96, opacity: 0.6 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="font-mono text-2xl font-bold text-[#34D399] mt-1"
+              >
+                ${escrowBalance.toLocaleString()} USDC
+              </motion.div>
+              <p className="text-xs text-[#CBD5E1] mt-1">
+                {stage === "disputed"
+                  ? "Fondos congelados hasta resolver la disputa."
+                  : stage === "completed"
+                    ? "Pago y bono liberados al proveedor."
+                    : "Nadie puede retirar hasta aprobar la entrega."}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-[#1E293B]/80 border border-[#334155] p-5">
+              <div className="font-mono text-[11px] text-[#94A3B8]">
+                PROVEEDOR
+              </div>
+              <motion.div
+                key={`provider-${providerBalance}`}
+                initial={{ scale: 0.96, opacity: 0.6 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="font-mono text-2xl font-bold text-white mt-1"
+              >
+                ${providerBalance.toLocaleString()} USDC
+              </motion.div>
+              <p className="text-xs text-[#94A3B8] mt-1">
+                {stage === "completed"
+                  ? "Recibió $1,000 + $100 de bono y +1 reseña."
+                  : stage === "accepted" || stage === "submitted"
+                    ? "Aportó $100 de bono de garantía."
+                    : "Esperando financiamiento del cliente."}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-5 border-t border-[#1E293B] flex flex-wrap gap-3">
+            {stage === "offer" && (
+              <button
+                type="button"
+                onClick={() => setStage("funded")}
+                className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+              >
+                1. Cliente financia acuerdo (-$1,000)
+              </button>
+            )}
+            {stage === "funded" && (
+              <button
+                type="button"
+                onClick={() => setStage("accepted")}
+                className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+              >
+                2. Proveedor acepta y deposita bono (-$100)
+              </button>
+            )}
+            {stage === "accepted" && (
+              <button
+                type="button"
+                onClick={() => setStage("submitted")}
+                className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+              >
+                3. Proveedor entrega el trabajo
+              </button>
+            )}
+            {stage === "submitted" && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setStage("completed")}
+                  className="bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+                >
+                  4a. Cliente aprueba y libera fondos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStage("disputed")}
+                  className="border border-[#F59E0B]/60 text-[#FCD34D] hover:bg-[#F59E0B]/10 text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+                >
+                  4b. Abrir disputa (P2P / Híbrida)
+                </button>
+              </>
+            )}
+            {(stage === "completed" || stage === "disputed") && (
+              <span className="font-mono text-xs text-[#CBD5E1] py-2">
+                {stage === "completed"
+                  ? "Ciclo completado: ambas partes protegidas y reputación actualizada."
+                  : "En disputa: primero negociación P2P; si no hay acuerdo, jurado o árbitro regulado."}
+              </span>
+            )}
           </div>
         </div>
       </div>
