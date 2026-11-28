@@ -20,6 +20,42 @@ const STAGE_LABEL: Record<SimStage, string> = {
   disputed: "Disputa abierta (P2P / Híbrida)",
 };
 
+const STEP_LOG: { id: SimStage; text: string }[] = [
+  {
+    id: "offer",
+    text: "Oferta publicada por $1,000 USDC (bono requerido al proveedor: $100 USDC).",
+  },
+  {
+    id: "funded",
+    text: "El cliente financió el acuerdo: $1,000 USDC quedaron resguardados en la bóveda PDA.",
+  },
+  {
+    id: "accepted",
+    text: "El proveedor aceptó y depositó $100 USDC de bono. La bóveda protege $1,100 USDC.",
+  },
+  {
+    id: "submitted",
+    text: "El proveedor entregó el trabajo y registró el entregable para revisión del cliente.",
+  },
+  {
+    id: "completed",
+    text: "El cliente aprobó la entrega: el proveedor recibió $1,100 USDC y sumó reputación verificada.",
+  },
+  {
+    id: "disputed",
+    text: "Se abrió una disputa: los $1,100 USDC siguen congelados mientras se negocia en P2P o escala al jurado/árbitro.",
+  },
+];
+
+const VISIBLE_ORDER: Record<SimStage, SimStage[]> = {
+  offer: ["offer"],
+  funded: ["offer", "funded"],
+  accepted: ["offer", "funded", "accepted"],
+  submitted: ["offer", "funded", "accepted", "submitted"],
+  completed: ["offer", "funded", "accepted", "submitted", "completed"],
+  disputed: ["offer", "funded", "accepted", "submitted", "disputed"],
+};
+
 export function ProtocolExplanationSection() {
   const [stage, setStage] = useState<SimStage>("offer");
 
@@ -39,6 +75,10 @@ export function ProtocolExplanationSection() {
         ? 1200
         : 100;
 
+  const visibleLogs = STEP_LOG.filter((entry) =>
+    VISIBLE_ORDER[stage].includes(entry.id),
+  );
+
   return (
     <section
       id="como-funciona"
@@ -52,17 +92,10 @@ export function ProtocolExplanationSection() {
           <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] mt-2">
             Prueba cómo se mueve el dinero paso a paso.
           </h2>
-          <p className="text-sm sm:text-base text-[#475569] mt-2">
-            Ejemplo: un servicio de{" "}
-            <strong className="text-[#0F172A]">1,000 USDC</strong> con un bono
-            de garantía del proveedor de{" "}
-            <strong className="text-[#0F172A]">100 USDC</strong>. Haz clic en
-            cada acción para ver cómo protege Pactum a ambas partes.
-          </p>
         </div>
 
-        <div className="rounded-2xl bg-[#0F172A] text-white p-6 sm:p-8 border border-[#1E293B] shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#1E293B]">
+        <div className="rounded-2xl bg-[#0F172A] text-white p-6 sm:p-8 border border-[#1E293B] shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#1E293B]">
             <div>
               <span className="font-mono text-[11px] text-[#94A3B8]">
                 ESTADO ACTUAL DEL ACUERDO
@@ -80,7 +113,7 @@ export function ProtocolExplanationSection() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 py-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-xl bg-[#1E293B]/80 border border-[#334155] p-5">
               <div className="font-mono text-[11px] text-[#94A3B8]">
                 CLIENTE
@@ -93,13 +126,7 @@ export function ProtocolExplanationSection() {
               >
                 ${clientBalance.toLocaleString()} USDC
               </motion.div>
-              <p className="text-xs text-[#94A3B8] mt-1">
-                {stage === "offer"
-                  ? "Listo para contratar la oferta."
-                  : "Depositó $1,000 en escrow."}
-              </p>
             </div>
-
             <div className="rounded-xl bg-[#4F46E5]/15 border border-[#6366F1]/60 p-5">
               <div className="font-mono text-[11px] text-[#A5B4FC]">
                 BÓVEDA ESCROW (ON-CHAIN)
@@ -112,15 +139,7 @@ export function ProtocolExplanationSection() {
               >
                 ${escrowBalance.toLocaleString()} USDC
               </motion.div>
-              <p className="text-xs text-[#CBD5E1] mt-1">
-                {stage === "disputed"
-                  ? "Fondos congelados hasta resolver la disputa."
-                  : stage === "completed"
-                    ? "Pago y bono liberados al proveedor."
-                    : "Nadie puede retirar hasta aprobar la entrega."}
-              </p>
             </div>
-
             <div className="rounded-xl bg-[#1E293B]/80 border border-[#334155] p-5">
               <div className="font-mono text-[11px] text-[#94A3B8]">
                 PROVEEDOR
@@ -133,24 +152,41 @@ export function ProtocolExplanationSection() {
               >
                 ${providerBalance.toLocaleString()} USDC
               </motion.div>
-              <p className="text-xs text-[#94A3B8] mt-1">
-                {stage === "completed"
-                  ? "Recibió $1,000 + $100 de bono y +1 reseña."
-                  : stage === "accepted" || stage === "submitted"
-                    ? "Aportó $100 de bono de garantía."
-                    : "Esperando financiamiento del cliente."}
-              </p>
             </div>
           </div>
 
-          <div className="pt-5 border-t border-[#1E293B] flex flex-wrap gap-3">
+          <div className="rounded-xl bg-[#1E293B]/50 border border-[#334155] p-4 space-y-2">
+            <div className="font-mono text-[11px] text-[#94A3B8] uppercase">
+              Bitácora del acuerdo
+            </div>
+            {visibleLogs.map((entry, idx) => (
+              <motion.p
+                key={entry.id}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="text-sm text-[#E2E8F0] flex items-start gap-2"
+              >
+                <span className="font-mono text-xs text-[#34D399] mt-0.5">
+                  0{idx + 1}.
+                </span>
+                <span>{entry.text}</span>
+              </motion.p>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-[#1E293B] flex flex-wrap items-center gap-3">
+            {stage !== "completed" && stage !== "disputed" && (
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#FCD34D] bg-[#F59E0B]/15 border border-[#F59E0B]/40 px-2.5 py-1 rounded">
+                Siguiente paso →
+              </span>
+            )}
             {stage === "offer" && (
               <button
                 type="button"
                 onClick={() => setStage("funded")}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
               >
-                1. Cliente financia acuerdo (-$1,000)
+                Cliente financia acuerdo (-$1,000)
               </button>
             )}
             {stage === "funded" && (
@@ -159,7 +195,7 @@ export function ProtocolExplanationSection() {
                 onClick={() => setStage("accepted")}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
               >
-                2. Proveedor acepta y deposita bono (-$100)
+                Proveedor acepta y deposita bono (-$100)
               </button>
             )}
             {stage === "accepted" && (
@@ -168,7 +204,7 @@ export function ProtocolExplanationSection() {
                 onClick={() => setStage("submitted")}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
               >
-                3. Proveedor entrega el trabajo
+                Proveedor entrega el trabajo
               </button>
             )}
             {stage === "submitted" && (
@@ -178,22 +214,21 @@ export function ProtocolExplanationSection() {
                   onClick={() => setStage("completed")}
                   className="bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
                 >
-                  4a. Cliente aprueba y libera fondos
+                  Cliente aprueba y libera fondos
                 </button>
                 <button
                   type="button"
                   onClick={() => setStage("disputed")}
                   className="border border-[#F59E0B]/60 text-[#FCD34D] hover:bg-[#F59E0B]/10 text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
                 >
-                  4b. Abrir disputa (P2P / Híbrida)
+                  Abrir disputa (P2P / Híbrida)
                 </button>
               </>
             )}
             {(stage === "completed" || stage === "disputed") && (
-              <span className="font-mono text-xs text-[#CBD5E1] py-2">
-                {stage === "completed"
-                  ? "Ciclo completado: ambas partes protegidas y reputación actualizada."
-                  : "En disputa: primero negociación P2P; si no hay acuerdo, jurado o árbitro regulado."}
+              <span className="font-mono text-xs text-[#34D399]">
+                Simulación finalizada · Pulsa “Reiniciar simulación” para probar
+                otra ruta.
               </span>
             )}
           </div>
