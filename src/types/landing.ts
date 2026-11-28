@@ -18,3 +18,9 @@ export interface DisputeModeCard {
   description: string;
   bestFor: string;
 }
+
+export interface IdentityPrivacyPillar {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
