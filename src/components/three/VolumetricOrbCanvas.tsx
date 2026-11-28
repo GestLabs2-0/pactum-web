@@ -75,7 +75,7 @@ function OrbPoints({ pointerRef, pulseTriggerRef }: OrbPointsProps) {
     const layers = [
       { count: 520, radius: 0.72, layerId: 0 },
       { count: 780, radius: 1.02, layerId: 1 },
-      { count: 960, radius: 1.32, layerId: 2 },
+      { count: 960, radius: 1.1, layerId: 2 },
     ];
     const total = layers.reduce((acc, l) => acc + l.count, 0);
     const positions = new Float32Array(total * 3);
