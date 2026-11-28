@@ -4,6 +4,7 @@ import { IdentityPrivacySection } from "@/components/landing/IdentityPrivacySect
 import { IntegratorSection } from "@/components/landing/IntegratorSection";
 import { ProtocolExplanationSection } from "@/components/landing/ProtocolExplanationSection";
 import { ProtocolGuaranteesSection } from "@/components/landing/ProtocolGuaranteesSection";
+import { VerticalsSection } from "@/components/landing/VerticalsSection";
 import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <main className="flex-1">
         <ConsoleHero />
         <ProtocolExplanationSection />
+        <VerticalsSection />
         <IdentityPrivacySection />
         <HybridDisputesSection />
         <IntegratorSection />

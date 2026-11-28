@@ -53,3 +53,11 @@ export interface IntegratorBenefit {
   title: string;
   description: string;
 }
+
+export interface VerticalExample {
+  tag: string;
+  agreementType: string;
+  title: string;
+  description: string;
+  exampleFlow: string;
+}
