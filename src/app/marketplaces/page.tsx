@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Navbar } from "@/components/layout/Navbar";
+import { MarketplacesExplorer } from "@/components/marketplaces/MarketplacesExplorer";
 
 export default function MarketplacesPage() {
   return (
@@ -15,18 +16,20 @@ export default function MarketplacesPage() {
             <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight mt-1">
               Marketplaces y registro de roles
             </h1>
+            <p className="text-sm text-[#475569] mt-1">
+              Crea un mercado, activa tu rol de Cliente o Proveedor y entra a
+              explorar o publicar ofertas.
+            </p>
           </div>
           <Link
             href="/profile"
-            className="border border-[#CBD5E1] hover:border-[#94A3B8] bg-white text-[#0F172A] font-medium px-4 py-2 text-sm rounded-md transition-colors"
+            className="border border-[#CBD5E1] hover:border-[#94A3B8] bg-white text-[#0F172A] font-medium px-4 py-2 text-sm rounded-lg transition-colors self-start sm:self-auto"
           >
             Ver mi perfil
           </Link>
         </div>
-        <div className="bg-white border border-[#E3E8EE] rounded-xl p-8 text-sm text-[#475569]">
-          Aquí se listarán los mercados activos, el formulario de creación de
-          marketplace y el registro de rol Cliente o Proveedor por mercado.
-        </div>
+
+        <MarketplacesExplorer />
       </main>
     </div>
   );
