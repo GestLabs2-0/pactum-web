@@ -16,10 +16,16 @@ const GUARANTEES: ProtocolGuarantee[] = [
       "Tu perfil de Cliente o Proveedor acumula historial verificable por cada acuerdo completado dentro de cualquier mercado.",
   },
   {
-    tag: "PACTUM-DISPUTES",
-    title: "Acuerdo P2P antes de escalar",
+    tag: "SOLANA ATTESTATION SERVICE",
+    title: "Emisión de identidad con attestations",
     description:
-      "Si surge un inconveniente, ambas partes negocian directamente antes de activar un árbitro o jurado descentralizado.",
+      "Los mercados con requisitos de verificación validan identidad mediante attestations de Solana Attestation Service (SAS), sin exponer datos personales on-chain.",
+  },
+  {
+    tag: "PACTUM-DISPUTES",
+    title: "Acuerdo P2P y modelo híbrido",
+    description:
+      "Si surge un inconveniente, ambas partes negocian en P2P antes de escalar al pool de jurados o a un árbitro regulado.",
   },
 ];
 
@@ -52,7 +58,7 @@ export function ProtocolGuaranteesSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {GUARANTEES.map((item) => (
             <article
               key={item.tag}

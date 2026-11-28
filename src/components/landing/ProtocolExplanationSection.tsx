@@ -17,10 +17,10 @@ const STEPS: ProtocolStep[] = [
   },
   {
     step: "03",
-    title: "Registra tu rol",
+    title: "Registra tu rol e identidad",
     description:
-      "Activa tu perfil de Proveedor para publicar ofertas o de Cliente para contratar servicios dentro del mercado elegido.",
-    routeLabel: "Cliente · Proveedor",
+      "Activa tu perfil de Proveedor o Cliente. Si el mercado exige KYC, la emisión de identidad se valida con attestations de Solana Attestation Service (SAS).",
+    routeLabel: "SAS · Cliente · Proveedor",
   },
   {
     step: "04",
