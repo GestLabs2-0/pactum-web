@@ -20,30 +20,58 @@ const STAGE_LABEL: Record<SimStage, string> = {
   disputed: "Disputa abierta (P2P / Híbrida)",
 };
 
-const STEP_LOG: { id: SimStage; text: string }[] = [
+const STEP_LOG: {
+  id: SimStage;
+  title: string;
+  concept: string;
+  example: string;
+}[] = [
   {
     id: "offer",
-    text: "Oferta publicada por $1,000 USDC (bono requerido al proveedor: $100 USDC).",
+    title: "Publicación de oferta",
+    concept:
+      "Un proveedor define el alcance, el precio base y el bono de garantía que respalda su cumplimiento dentro de un mercado.",
+    example:
+      "Ejemplo: servicio por $1,000 USDC con bono requerido de $100 USDC.",
   },
   {
     id: "funded",
-    text: "El cliente financió el acuerdo: $1,000 USDC quedaron resguardados en la bóveda PDA.",
+    title: "Financiamiento en bóveda PDA",
+    concept:
+      "El cliente deposita el pago en un escrow on-chain que ninguna de las partes puede retirar unilateralmente.",
+    example: "Ejemplo: el cliente aparta $1,000 USDC en la bóveda del acuerdo.",
   },
   {
     id: "accepted",
-    text: "El proveedor aceptó y depositó $100 USDC de bono. La bóveda protege $1,100 USDC.",
+    title: "Aceptación con bono de garantía",
+    concept:
+      "El proveedor bloquea su propio bono para comprometerse con la entrega; así ambas partes tienen incentivos alineados.",
+    example:
+      "Ejemplo: el proveedor deposita $100 USDC; la bóveda resguarda $1,100 USDC.",
   },
   {
     id: "submitted",
-    text: "El proveedor entregó el trabajo y registró el entregable para revisión del cliente.",
+    title: "Entrega verificable",
+    concept:
+      "El proveedor registra la evidencia o hash del entregable on-chain y abre la ventana de revisión para el cliente.",
+    example:
+      "Ejemplo: entregable enviado; el cliente puede aprobar o disputar.",
   },
   {
     id: "completed",
-    text: "El cliente aprobó la entrega: el proveedor recibió $1,100 USDC y sumó reputación verificada.",
+    title: "Aprobación, pago y reputación",
+    concept:
+      "Al aprobarse la entrega, el contrato libera el pago más el bono al proveedor y actualiza su historial portable.",
+    example:
+      "Ejemplo: el proveedor recibe $1,100 USDC y suma una reseña verificada.",
   },
   {
     id: "disputed",
-    text: "Se abrió una disputa: los $1,100 USDC siguen congelados mientras se negocia en P2P o escala al jurado/árbitro.",
+    title: "Resolución P2P o híbrida",
+    concept:
+      "Los fondos permanecen congelados mientras las partes negocian en P2P; si no hay acuerdo, decide un jurado o árbitro regulado.",
+    example:
+      "Ejemplo: los $1,100 USDC quedan protegidos hasta emitir resolución.",
   },
 ];
 
@@ -87,10 +115,10 @@ export function ProtocolExplanationSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="max-w-2xl mb-10">
           <span className="font-mono text-[11px] font-semibold tracking-wider text-[#4F46E5] uppercase">
-            Simulador de acuerdo
+            Cómo funciona · Simulador de acuerdo
           </span>
           <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] mt-2">
-            Prueba cómo se mueve el dinero paso a paso.
+            Entiende cada fase del protocolo mientras ves moverse el dinero.
           </h2>
         </div>
 
@@ -155,22 +183,30 @@ export function ProtocolExplanationSection() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#1E293B]/50 border border-[#334155] p-4 space-y-2">
+          <div className="rounded-xl bg-[#1E293B]/50 border border-[#334155] p-4 space-y-3">
             <div className="font-mono text-[11px] text-[#94A3B8] uppercase">
-              Bitácora del acuerdo
+              Qué hace el protocolo en cada paso
             </div>
             {visibleLogs.map((entry, idx) => (
-              <motion.p
+              <motion.div
                 key={entry.id}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="text-sm text-[#E2E8F0] flex items-start gap-2"
+                className="text-sm border-b border-[#334155]/60 last:border-b-0 pb-2.5 last:pb-0"
               >
-                <span className="font-mono text-xs text-[#34D399] mt-0.5">
-                  0{idx + 1}.
-                </span>
-                <span>{entry.text}</span>
-              </motion.p>
+                <div className="flex items-center gap-2 font-semibold text-white">
+                  <span className="font-mono text-xs text-[#34D399]">
+                    0{idx + 1}.
+                  </span>
+                  <span>{entry.title}</span>
+                </div>
+                <p className="text-[#CBD5E1] mt-0.5 leading-relaxed">
+                  {entry.concept}
+                </p>
+                <p className="font-mono text-xs text-[#94A3B8] mt-1">
+                  {entry.example}
+                </p>
+              </motion.div>
             ))}
           </div>
 
