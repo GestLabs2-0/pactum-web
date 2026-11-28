@@ -17,9 +17,9 @@ This repo follows strict rules when developing components:
 - Component and symbol names in English
 - User-facing UI text should be in neutral Spanish
 - Forms and validations use TanStack Form (`@tanstack/react-form`)
-- Use `sileo` for toasts
+- Use `react-toastify` for toasts
 - Form labels always have to use `htmlFor`
-- Do not use `window.confirm` or `window.alert`; use `sileo.action` instead
+- Do not use `window.confirm` or `window.alert`; use `react-toastify` or custom confirmation UI instead
 - 3D/Canvas components (`@react-three/fiber` / `@react-three/drei`) must be `"use client"` and loaded with `next/dynamic(..., { ssr: false })`
 - Auth and embedded Solana wallets use `@privy-io/react-auth`; animations use `motion/react`
 

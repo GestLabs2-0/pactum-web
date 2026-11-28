@@ -2,7 +2,8 @@
 
 import { PrivyProvider } from "@privy-io/react-auth";
 import type { ReactNode } from "react";
-import { Toaster } from "sileo";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import { NetworkContextProvider } from "@/context/NetworkContext";
 import {
@@ -14,7 +15,7 @@ import { HAS_PRIVY, PRIVY_APP_ID } from "@/shared/constants";
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <NetworkContextProvider>
-      <Toaster position="bottom-right" />
+      <ToastContainer position="bottom-right" />
       {HAS_PRIVY ? (
         <PrivyProvider
           appId={PRIVY_APP_ID}

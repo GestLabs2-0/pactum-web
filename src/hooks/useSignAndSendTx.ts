@@ -13,7 +13,7 @@ import {
   setTransactionMessageLifetimeUsingBlockhash,
 } from "@solana/kit";
 import { useCallback, useState } from "react";
-import { sileo } from "sileo";
+import { toast } from "react-toastify";
 
 import { useNetwork } from "@/hooks/useNetwork";
 import { useWalletContext } from "@/hooks/useWallet";
@@ -66,7 +66,7 @@ export function useSignAndSendTx() {
   const handleSignAndSend = useCallback(
     async (payload: TxPayload): Promise<SignAndSendTxResult> => {
       if (!userWallet || !solanaWallet) {
-        sileo.error({ title: "Conecta tu wallet para continuar." });
+        toast.error("Conecta tu wallet para continuar.");
         return { status: false };
       }
 
@@ -83,9 +83,7 @@ export function useSignAndSendTx() {
         );
 
         if (!simulation.ok) {
-          sileo.error({
-            title: simulation.error?.message ?? DEFAULT_SIMULATION_ERROR,
-          });
+          toast.error(simulation.error?.message ?? DEFAULT_SIMULATION_ERROR);
           return {
             status: false,
             simulationFailed: true,
@@ -114,9 +112,7 @@ export function useSignAndSendTx() {
         return { status: true, signature: sigString, simulationFailed: false };
       } catch (error: unknown) {
         console.error("Transaction failed:", error);
-        sileo.error({
-          title: "No se pudo firmar o enviar la transacción.",
-        });
+        toast.error("No se pudo firmar o enviar la transacción.");
         return { status: false, error };
       } finally {
         setLoading(false);

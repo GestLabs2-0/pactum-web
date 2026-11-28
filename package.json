@@ -22,7 +22,7 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sileo": "^0.1.6",
+    "react-toastify": "^11.2.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
