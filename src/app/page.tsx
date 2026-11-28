@@ -1,4 +1,5 @@
 import { ConsoleHero } from "@/components/console/ConsoleHero";
+import { HybridDisputesSection } from "@/components/landing/HybridDisputesSection";
 import { ProtocolExplanationSection } from "@/components/landing/ProtocolExplanationSection";
 import { ProtocolGuaranteesSection } from "@/components/landing/ProtocolGuaranteesSection";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,6 +11,7 @@ export default function Home() {
       <main className="flex-1">
         <ConsoleHero />
         <ProtocolExplanationSection />
+        <HybridDisputesSection />
         <ProtocolGuaranteesSection />
       </main>
       <footer className="border-t border-[#E3E8EE] bg-white py-6 px-6 md:px-10 text-xs font-mono text-[#64748B]">

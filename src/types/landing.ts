@@ -10,3 +10,11 @@ export interface ProtocolGuarantee {
   title: string;
   description: string;
 }
+
+export interface DisputeModeCard {
+  mode: string;
+  badge: string;
+  title: string;
+  description: string;
+  bestFor: string;
+}
