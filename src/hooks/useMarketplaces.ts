@@ -1,8 +1,13 @@
 "use client";
 
+import { address, isAddress } from "@solana/kit";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
+import {
+  useInitMarketplace,
+  useInitRole,
+} from "@/hooks/contracts/useMarketplaceContracts";
 import { useWalletContext } from "@/hooks/useWallet";
 import {
   createMarketplaceDraft,
@@ -16,7 +21,10 @@ import type {
 } from "@/types/marketplace";
 
 export function useMarketplaces() {
-  const { isAuthenticated, getAccessToken, userWallet } = useWalletContext();
+  const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { initMarketplace, loading: txCreating } = useInitMarketplace();
+  const { initRole } = useInitRole();
+
   const [marketplaces, setMarketplaces] = useState<MarketplaceItem[]>(
     FALLBACK_MARKETPLACES,
   );
@@ -60,10 +68,17 @@ export function useMarketplaces() {
     async (input: CreateMarketplaceInput) => {
       setSubmitting(true);
       try {
+        const txResult = await initMarketplace(input);
+        if (!txResult.status) return null;
+
         const token = isAuthenticated ? await getAccessToken() : null;
         const created = await createMarketplaceDraft(input, token);
         setMarketplaces((prev) => [created, ...prev]);
-        toast.success(`Mercado "${created.name}" creado correctamente.`);
+        if (txResult.mocked) {
+          toast.success(
+            `Mercado "${created.name}" creado en modo vista previa.`,
+          );
+        }
         return created;
       } catch {
         toast.error("No se pudo crear el mercado.");
@@ -72,21 +87,19 @@ export function useMarketplaces() {
         setSubmitting(false);
       }
     },
-    [getAccessToken, isAuthenticated],
+    [getAccessToken, initMarketplace, isAuthenticated],
   );
 
   const registerRole = useCallback(
     async (pda: string, role: "client" | "provider") => {
-      if (!userWallet) {
-        toast.info(
-          "Modo vista previa: conecta Privy para firmar on-chain. Rol activado localmente.",
-        );
+      if (isAddress(pda)) {
+        const res = await initRole({
+          marketplacePda: address(pda),
+          role,
+        });
+        if (!res.status) return;
       } else {
-        toast.success(
-          role === "client"
-            ? "Rol de Cliente registrado en el mercado."
-            : "Rol de Proveedor registrado en el mercado.",
-        );
+        toast.info("Rol activado en modo vista previa.");
       }
 
       setMarketplaces((prev) =>
@@ -103,13 +116,13 @@ export function useMarketplaces() {
         ),
       );
     },
-    [userWallet],
+    [initRole],
   );
 
   return {
     marketplaces,
     loading,
-    submitting,
+    submitting: submitting || txCreating,
     createMarketplace,
     registerRole,
     reload: loadMarketplaces,
