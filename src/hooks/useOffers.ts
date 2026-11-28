@@ -8,31 +8,67 @@ import { toast } from "react-toastify";
 import { useCreateFixedAgreement } from "@/hooks/contracts/useAgreementContracts";
 import { useCreateOfferTx } from "@/hooks/contracts/useMarketplaceContracts";
 import { useWalletContext } from "@/hooks/useWallet";
-import {
-  buildFallbackOffers,
-  createOfferDraft,
-  fetchOffersByMarketplace,
-} from "@/lib/api/offers";
+import { offersApi } from "@/lib/api/OffersApiCalls";
+import type { ApiOfferSummary } from "@/types/api";
 import type { CreateOfferInput, OfferItem } from "@/types/offer";
 
+function toUsdc(baseUnits: string): number {
+  const num = Number(baseUnits);
+  return Number.isFinite(num) ? num / 1_000_000 : 0;
+}
+
+function toBaseUnits(usdc: number): string {
+  return String(Math.round(usdc * 1_000_000));
+}
+
+function mapApiOffer(item: ApiOfferSummary, marketplacePda: string): OfferItem {
+  return {
+    pda: item.pda,
+    marketplacePda,
+    providerWallet: item.provider.authority,
+    metadata: {
+      title: item.metadata.title,
+      summary: item.metadata.summary,
+      category: item.metadata.category,
+      deliverables: item.metadata.deliverables,
+    },
+    basePriceUsdc: toUsdc(item.basePrice),
+    providerBondUsdc: toUsdc(item.providerBond),
+    requiredClientBondUsdc: toUsdc(item.requiredClientBond),
+    approvalWindowSecs: Number(item.approvalWindowSecs) || 86400,
+    providerScore: item.provider.ratingAvg,
+    providerReviews: item.provider.completedAgreements,
+  };
+}
+
 export function useOffers(marketplacePda: string) {
-  const { isAuthenticated, getAccessToken, userWallet } = useWalletContext();
+  const { userWallet } = useWalletContext();
   const { createOffer: createOfferOnChain, loading: txOffer } =
     useCreateOfferTx();
   const { createFixedAgreement, loading: txFund } = useCreateFixedAgreement();
   const router = useRouter();
 
-  const [offers, setOffers] = useState<OfferItem[]>(() =>
-    buildFallbackOffers(marketplacePda),
-  );
+  const [offers, setOffers] = useState<OfferItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const loadOffers = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
-      const items = await fetchOffersByMarketplace(marketplacePda);
-      setOffers(items);
+      const result = await offersApi.list({ marketplacePda });
+      if (!result.status || !result.data) {
+        const msg = Array.isArray(result.message)
+          ? result.message.join(", ")
+          : result.message || "No se pudieron cargar las ofertas.";
+        setError(msg);
+        setOffers([]);
+        toast.error(msg);
+        return;
+      }
+
+      setOffers(result.data.map((item) => mapApiOffer(item, marketplacePda)));
     } finally {
       setLoading(false);
     }
@@ -46,17 +82,40 @@ export function useOffers(marketplacePda: string) {
     async (input: CreateOfferInput) => {
       setSubmitting(true);
       try {
-        const token = isAuthenticated ? await getAccessToken() : null;
-        const walletLabel = userWallet
-          ? `${userWallet.slice(0, 4)}…${userWallet.slice(-4)}`
-          : "Prov…Demo";
-        const created = await createOfferDraft(input, walletLabel, token);
+        const deliverables = input.deliverablesText
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
 
+        const draftRes = await offersApi.createDraft({
+          marketplacePda: input.marketplacePda,
+          basePrice: toBaseUnits(input.basePriceUsdc),
+          providerBond: toBaseUnits(input.providerBondUsdc),
+          requiredClientBond: toBaseUnits(input.requiredClientBondUsdc),
+          approvalWindowSecs: input.approvalWindowSecs,
+          metadata: {
+            title: input.title,
+            summary: input.summary,
+            category: input.category,
+            deliverables,
+            tags: [],
+          },
+        });
+
+        if (!draftRes.status || !draftRes.data) {
+          const msg = Array.isArray(draftRes.message)
+            ? draftRes.message.join(", ")
+            : draftRes.message || "No se pudo crear el borrador de la oferta.";
+          toast.error(msg);
+          return null;
+        }
+
+        const draftId = draftRes.data.draftId;
         if (isAddress(marketplacePda)) {
           const tx = await createOfferOnChain({
             marketplacePda: address(marketplacePda),
-            contentRef: created.pda,
-            stateHash: created.pda,
+            contentRef: draftId,
+            stateHash: draftId,
             basePriceUsdc: input.basePriceUsdc,
             providerBondUsdc: input.providerBondUsdc,
             requiredClientBondUsdc: input.requiredClientBondUsdc,
@@ -65,23 +124,32 @@ export function useOffers(marketplacePda: string) {
           if (!tx.status) return null;
         }
 
+        const created: OfferItem = {
+          pda: draftId,
+          marketplacePda: input.marketplacePda,
+          providerWallet: userWallet ?? "Prov…Demo",
+          metadata: {
+            title: draftRes.data.metadata.title,
+            summary: draftRes.data.metadata.summary,
+            category: draftRes.data.metadata.category,
+            deliverables: draftRes.data.metadata.deliverables,
+          },
+          basePriceUsdc: input.basePriceUsdc,
+          providerBondUsdc: input.providerBondUsdc,
+          requiredClientBondUsdc: input.requiredClientBondUsdc,
+          approvalWindowSecs: input.approvalWindowSecs,
+          providerScore: 5.0,
+          providerReviews: 0,
+        };
+
         setOffers((prev) => [created, ...prev]);
         toast.success(`Oferta "${created.metadata.title}" publicada.`);
         return created;
-      } catch {
-        toast.error("No se pudo publicar la oferta.");
-        return null;
       } finally {
         setSubmitting(false);
       }
     },
-    [
-      createOfferOnChain,
-      getAccessToken,
-      isAuthenticated,
-      marketplacePda,
-      userWallet,
-    ],
+    [createOfferOnChain, marketplacePda, userWallet],
   );
 
   const fundOffer = useCallback(
@@ -113,6 +181,7 @@ export function useOffers(marketplacePda: string) {
   return {
     offers,
     loading,
+    error,
     submitting: submitting || txOffer || txFund,
     createOffer,
     fundOffer,
