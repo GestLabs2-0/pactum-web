@@ -32,6 +32,12 @@ export function Navbar() {
             Acuerdos
           </Link>
           <Link
+            href="/disputes"
+            className="hover:text-[#0F172A] transition-colors"
+          >
+            Disputas
+          </Link>
+          <Link
             href="/profile"
             className="hover:text-[#0F172A] transition-colors"
           >

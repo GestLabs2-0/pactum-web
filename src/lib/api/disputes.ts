@@ -1,5 +1,39 @@
 import { API_URL } from "@/shared/constants";
-import type { DisputeCase } from "@/types/dispute";
+import type { DecentralizedDisputeSummary, DisputeCase } from "@/types/dispute";
+
+export const FALLBACK_DISPUTES_LIST: DecentralizedDisputeSummary[] = [
+  {
+    pda: "Agr1xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+    marketplaceName: "Auditoría & Desarrollo Solana",
+    offerTitle: "Auditoría técnica de programa Anchor + reporte",
+    stage: "JuryPool",
+    lockedAmountUsdc: 1350,
+    juryFeeUsdc: 25,
+    votesClient: 1,
+    votesProvider: 1,
+  },
+  {
+    pda: "Agr9mPqRs4TuvWxYz1234567890AbCdEfGhIjKlMnOpQrSt",
+    marketplaceName: "Logística & Carga Internacional",
+    offerTitle: "Traslado de contenedor Puerto Cabello → Valencia",
+    stage: "P2P",
+    lockedAmountUsdc: 2800,
+    juryFeeUsdc: 30,
+    votesClient: 0,
+    votesProvider: 0,
+  },
+  {
+    pda: "Agr5kLmNoPqRsTuVwXyZ1234567890aBcDeFgHiJkLmNoPq",
+    marketplaceName: "Servicios Digitales & Diseño",
+    offerTitle: "Diseño UI/UX completo para dApp en Solana",
+    stage: "Resolved",
+    lockedAmountUsdc: 725,
+    juryFeeUsdc: 15,
+    votesClient: 0,
+    votesProvider: 3,
+    userVote: "provider",
+  },
+];
 
 export function buildFallbackDispute(pda: string): DisputeCase {
   return {
@@ -39,6 +73,26 @@ export function buildFallbackDispute(pda: string): DisputeCase {
       },
     ],
   };
+}
+
+export async function fetchDisputesList(
+  token: string | null,
+): Promise<DecentralizedDisputeSummary[]> {
+  if (token) {
+    try {
+      const res = await fetch(`${API_URL}/disputes`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const data = (await res.json()) as DecentralizedDisputeSummary[];
+        if (Array.isArray(data) && data.length > 0) return data;
+      }
+    } catch {
+      // Fallback to demo disputes when backend is offline.
+    }
+  }
+  return FALLBACK_DISPUTES_LIST;
 }
 
 export async function fetchDisputeByPda(
