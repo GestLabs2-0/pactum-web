@@ -14,7 +14,7 @@ import type {
 
 const STAGES: { id: DisputeStage; label: string }[] = [
   { id: "P2P", label: "1. Negociación P2P" },
-  { id: "JuryPool", label: "2. Jury Pool / Árbitro" },
+  { id: "JuryPool", label: "2. Jury Pool / Integrador" },
   { id: "Resolved", label: "3. Resolución final" },
 ];
 
@@ -54,7 +54,7 @@ export function DisputeDetailView({ pda }: { pda: string }) {
 
   const handleEscalate = () => {
     setDispute((prev) => ({ ...prev, stage: "JuryPool" }));
-    toast.info("Disputa escalada al Jury Pool / Árbitro del mercado.");
+    toast.info("Disputa escalada al Jury Pool / Integrador del mercado.");
   };
 
   const handleSettleP2P = () => {

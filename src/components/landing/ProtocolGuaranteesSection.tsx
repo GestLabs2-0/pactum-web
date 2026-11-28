@@ -25,7 +25,7 @@ const GUARANTEES: ProtocolGuarantee[] = [
     tag: "PACTUM-DISPUTES",
     title: "Acuerdo P2P y modelo híbrido",
     description:
-      "Negociación directa antes de escalar a jurados descentralizados o árbitros regulados.",
+      "Negociación directa antes de escalar a jurados descentralizados o integradores del mercado.",
   },
 ];
 

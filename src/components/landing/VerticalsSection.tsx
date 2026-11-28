@@ -27,7 +27,7 @@ const VERTICALS: VerticalCardData[] = [
     agreementType: "Agreement Fixed (1 milestone)",
     title: "Fletes y transporte verificado",
     description:
-      "Asegura el pago del traslado antes de salir y respalda el cumplimiento con bono del transportista y árbitro regulado.",
+      "Asegura el pago del traslado antes de salir y respalda el cumplimiento con bono del transportista y resolución por integrador.",
     exampleFlow: "Escrow previo → Entrega en destino → Pago en USDC",
     Icon: TruckRouteIcon,
   },

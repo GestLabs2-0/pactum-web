@@ -22,32 +22,32 @@ const DISPUTE_MODES: DisputeModeCard[] = [
     ],
   },
   {
-    mode: "Árbitro Regulado",
-    badge: "Responsabilidad legal",
-    title: "Empresas y entidades auditables",
+    mode: "Integrador",
+    badge: "Respaldo comercial",
+    title: "Integradores con responsabilidad directa",
     description:
-      "Cuando un mercado exige cumplimiento normativo o respaldo jurídico, una entidad regulada designada asume la decisión final.",
+      "Cuando un mercado exige cumplimiento normativo o respaldo empresarial, el integrador designado asume la resolución final de la disputa.",
     bestFor:
       "Logística, comercio regulado y contratos con respaldo empresarial.",
     flowSteps: [
       "Disputa abierta",
       "Acuerdo P2P (24h)",
-      "Revisión por entidad",
+      "Revisión del integrador",
       "Resolución auditable",
     ],
   },
   {
     mode: "Modelo Híbrido",
     badge: "Lo mejor de ambos mundos",
-    title: "Acuerdo P2P, jurado y respaldo institucional",
+    title: "Acuerdo P2P, jurado y respaldo de integradores",
     description:
-      "Las partes negocian primero en P2P; si escalan, el mercado combina revisión descentralizada con supervisión de una empresa regulada.",
+      "Las partes negocian primero en P2P; si escalan, el mercado combina revisión descentralizada con supervisión de los integradores.",
     bestFor:
       "Mercados que requieren escala abierta sin perder responsabilidad legal.",
     flowSteps: [
       "Negociación P2P",
       "Pool de jurados",
-      "Empresa regulada",
+      "Respaldo del integrador",
       "Liquidación final",
     ],
   },
@@ -78,7 +78,7 @@ export function HybridDisputesSection() {
           <p className="lg:col-span-5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
             Un pool de jurados aporta neutralidad, pero en mercados muy
             regulados la falta de responsabilidad legal es un riesgo. Pactum
-            combina jurados descentralizados con empresas reguladas.
+            combina jurados descentralizados con integradores.
           </p>
         </div>
 

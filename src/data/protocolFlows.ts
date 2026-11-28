@@ -91,7 +91,7 @@ export const ROLE_FLOWS: RoleFlowConfig[] = [
         actionSummary:
           "Apruebas la entrega para liberar el pago al proveedor y dejar reseña, o escalas la disputa.",
         onchainEffect:
-          "approve_milestone transfiere los fondos y actualiza reputación; en disputa pasa a negociación P2P y jurado/árbitro.",
+          "approve_milestone transfiere los fondos y actualiza reputación; en disputa pasa a negociación P2P y jurado o integrador.",
         vaultState: "Escrow liberado · o retenido en disputa",
         actorAction: "Firma approve_milestone o disputa",
       },

@@ -13,7 +13,7 @@ interface MarketplaceCardProps {
 const DISPUTE_LABEL: Record<DisputeMode, string> = {
   Hybrid: "Modelo Híbrido",
   DecentralizedJury: "Jurado Descentralizado",
-  ArbiterOnly: "Árbitro Regulado",
+  ArbiterOnly: "Integrador",
 };
 
 export function MarketplaceCard({

@@ -90,11 +90,11 @@ export function CreateMarketplaceForm({
                 }
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] bg-white"
               >
-                <option value="Hybrid">Híbrido (Jurado + Regulado)</option>
+                <option value="Hybrid">Híbrido (Jurado + Integrador)</option>
                 <option value="DecentralizedJury">
                   Jurado Descentralizado
                 </option>
-                <option value="ArbiterOnly">Árbitro Regulado</option>
+                <option value="ArbiterOnly">Integrador</option>
               </select>
             </div>
           )}

@@ -217,7 +217,7 @@ export function AgreementDetailView({ pda }: { pda: string }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-[#DC2626]">
               Acuerdo en disputa: fondos congelados mientras se negocia en P2P o
-              escala al jurado/árbitro.
+              escala al jurado o integrador.
             </p>
             <Link
               href={`/disputes/${agreement.pda}`}
