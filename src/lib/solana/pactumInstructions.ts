@@ -3,13 +3,33 @@ import { createNoopSigner } from "@solana/kit";
 
 import {
   DisputeMode as CoreDisputeMode,
+  fetchMaybeProvider,
   getCreateMarketplaceInstructionAsync,
+  getCreateOfferInstructionAsync,
   getInitClientInstructionAsync,
   getInitProviderInstructionAsync,
   IdentityPolicy,
   IntegratorPolicy,
+  PricingType,
   StorageBackend,
 } from "@GestLabs2-0/pactum-core";
+import {
+  getApproveMilestoneInstructionAsync,
+  getCreateFixedAgreementInstructionAsync,
+  getProviderAcceptAgreementInstructionAsync,
+  getReviewCounterpartyInstructionAsync,
+  getSubmitMilestoneInstruction,
+} from "@GestLabs2-0/pactum-escrow";
+import {
+  findAgreementPda,
+  findClientPda,
+  findOfferPda,
+  findPlatformVaultPda,
+  findProviderPda,
+  getAssociatedTokenAddress,
+  toFixedBytes32,
+} from "@/lib/solana/accounts";
+import { USDC_MINT } from "@/shared/constants";
 import type { DisputeMode } from "@/types/console";
 import type {
   AgreementActionParams,
@@ -20,6 +40,7 @@ import type {
   ReviewCounterpartyParams,
   SubmitMilestoneTxParams,
 } from "@/types/contracts";
+import type { SolanaRpcClient } from "@/types/network";
 
 const USDC_DECIMALS = BigInt(1_000_000);
 
@@ -34,10 +55,9 @@ export async function buildInitMarketplaceIx(
   params: InitMarketplaceParams,
 ): Promise<Instruction[]> {
   const signer = createNoopSigner(wallet);
-  const marketId = BigInt(Date.now());
   const ix = await getCreateMarketplaceInstructionAsync({
     payer: signer,
-    marketId,
+    marketId: BigInt(Date.now()),
     name: params.name,
     committee: wallet,
     disputeMode: toDisputeMode(params.disputeMode),
@@ -57,7 +77,6 @@ export async function buildInitMarketplaceIx(
     minJuryFee: BigInt(Math.max(1, params.minJuryFeeUsdc)) * USDC_DECIMALS,
     providerCancellationPenaltyPct: 10,
   });
-
   return [ix];
 }
 
@@ -67,64 +86,205 @@ export async function buildInitRoleIx(
 ): Promise<Instruction[]> {
   const signer = createNoopSigner(wallet);
   if (params.role === "client") {
-    const ix = await getInitClientInstructionAsync({
+    return [
+      await getInitClientInstructionAsync({
+        marketplace: params.marketplacePda,
+        userMain: params.userMainAcc,
+        authority: signer,
+        payer: signer,
+      }),
+    ];
+  }
+  return [
+    await getInitProviderInstructionAsync({
       marketplace: params.marketplacePda,
       userMain: params.userMainAcc,
       authority: signer,
       payer: signer,
-    });
-    return [ix];
-  }
+    }),
+  ];
+}
 
-  const ix = await getInitProviderInstructionAsync({
+export async function buildCreateOfferIx(
+  wallet: Address,
+  params: CreateOfferTxParams,
+  rpc: SolanaRpcClient,
+): Promise<Instruction[]> {
+  const signer = createNoopSigner(wallet);
+  const [providerPda] = await findProviderPda({
     marketplace: params.marketplacePda,
-    userMain: params.userMainAcc,
+    authority: wallet,
+  });
+  const providerAcc = await fetchMaybeProvider(rpc, providerPda);
+  const offerCount = providerAcc.exists
+    ? providerAcc.data.offerCount
+    : BigInt(0);
+  const offerPda = await findOfferPda(providerPda, offerCount);
+
+  const ix = await getCreateOfferInstructionAsync({
+    offer: offerPda,
+    provider: providerPda,
+    marketplace: params.marketplacePda,
     authority: signer,
     payer: signer,
+    basePrice: BigInt(params.basePriceUsdc) * USDC_DECIMALS,
+    pricingType: PricingType.Fixed,
+    approvalWindowSecs: params.approvalWindowSecs,
+    bond: BigInt(params.providerBondUsdc) * USDC_DECIMALS,
+    juryFee: BigInt(15) * USDC_DECIMALS,
+    cancellationPolicy: { windowHours: 24, clientRefundPct: 100 },
+    contentRef: toFixedBytes32(params.contentRef || params.stateHash),
   });
   return [ix];
 }
 
-export async function buildCreateOfferIx(
-  _wallet: Address,
-  _params: CreateOfferTxParams,
-): Promise<Instruction[]> {
-  // Requires offer PDA / counter from pactum-backend draft response before calling getCreateOfferInstructionAsync.
-  return [];
-}
-
 export async function buildCreateFixedAgreementIx(
-  _wallet: Address,
-  _params: CreateFixedAgreementParams,
+  wallet: Address,
+  params: CreateFixedAgreementParams,
 ): Promise<Instruction[]> {
-  // Requires client USDC ATA and platform config accounts from live RPC/backend.
-  return [];
+  const signer = createNoopSigner(wallet);
+  const [clientPda] = await findClientPda({
+    marketplace: params.marketplacePda,
+    authority: wallet,
+  });
+  const [providerPda] = await findProviderPda({
+    marketplace: params.marketplacePda,
+    authority: params.providerWallet,
+  });
+  const nonce = BigInt(Date.now());
+  const agreementPda = await findAgreementPda(
+    params.offerPda,
+    clientPda,
+    nonce,
+  );
+  const clientTokenAccount = await getAssociatedTokenAddress(wallet, USDC_MINT);
+
+  const ix = await getCreateFixedAgreementInstructionAsync({
+    clientAuthority: signer,
+    payer: signer,
+    marketplace: params.marketplacePda,
+    client: clientPda,
+    provider: providerPda,
+    offer: params.offerPda,
+    agreement: agreementPda,
+    clientTokenAccount,
+    usdcMint: USDC_MINT,
+    nonce,
+    milestoneAmounts: [BigInt(params.totalAmountUsdc) * USDC_DECIMALS],
+    stepDurationSecs: BigInt(86_400),
+    dealContractHash: null,
+  });
+  return [ix];
 }
 
 export async function buildProviderAcceptAgreementIx(
-  _wallet: Address,
-  _params: AgreementActionParams,
+  wallet: Address,
+  params: AgreementActionParams,
 ): Promise<Instruction[]> {
-  return [];
+  if (!params.marketplacePda) return [];
+  const signer = createNoopSigner(wallet);
+  const [providerPda] = await findProviderPda({
+    marketplace: params.marketplacePda,
+    authority: wallet,
+  });
+  const providerTokenAccount = await getAssociatedTokenAddress(
+    wallet,
+    USDC_MINT,
+  );
+
+  const ix = await getProviderAcceptAgreementInstructionAsync({
+    providerAuthority: signer,
+    provider: providerPda,
+    agreement: params.agreementPda,
+    providerTokenAccount,
+    usdcMint: USDC_MINT,
+    expectedContractHash: null,
+  });
+  return [ix];
 }
 
 export async function buildSubmitMilestoneIx(
-  _wallet: Address,
-  _params: SubmitMilestoneTxParams,
+  wallet: Address,
+  params: SubmitMilestoneTxParams,
 ): Promise<Instruction[]> {
-  return [];
+  if (!params.marketplacePda) return [];
+  const signer = createNoopSigner(wallet);
+  const [providerPda] = await findProviderPda({
+    marketplace: params.marketplacePda,
+    authority: wallet,
+  });
+
+  const ix = getSubmitMilestoneInstruction({
+    providerAuthority: signer,
+    provider: providerPda,
+    agreement: params.agreementPda,
+    deliverableHash: toFixedBytes32(params.deliverableHash),
+  });
+  return [ix];
 }
 
 export async function buildApproveMilestoneIx(
-  _wallet: Address,
-  _params: AgreementActionParams,
+  wallet: Address,
+  params: AgreementActionParams,
 ): Promise<Instruction[]> {
-  return [];
+  if (!params.marketplacePda || !params.providerWallet) return [];
+  const signer = createNoopSigner(wallet);
+  const [clientPda] = await findClientPda({
+    marketplace: params.marketplacePda,
+    authority: wallet,
+  });
+  const [providerPda] = await findProviderPda({
+    marketplace: params.marketplacePda,
+    authority: params.providerWallet,
+  });
+  const [platformVault] = await findPlatformVaultPda();
+  const providerTokenAccount = await getAssociatedTokenAddress(
+    params.providerWallet,
+    USDC_MINT,
+  );
+  const clientTokenAccount = await getAssociatedTokenAddress(wallet, USDC_MINT);
+
+  const ix = await getApproveMilestoneInstructionAsync({
+    clientAuthority: signer,
+    client: clientPda,
+    provider: providerPda,
+    agreement: params.agreementPda,
+    platformVault,
+    providerTokenAccount,
+    clientTokenAccount,
+    usdcMint: USDC_MINT,
+    rentPayer: params.rentPayer ?? wallet,
+  });
+  return [ix];
 }
 
 export async function buildReviewCounterpartyIx(
-  _wallet: Address,
-  _params: ReviewCounterpartyParams,
+  wallet: Address,
+  params: ReviewCounterpartyParams,
 ): Promise<Instruction[]> {
-  return [];
+  if (
+    !params.marketplacePda ||
+    !params.clientWallet ||
+    !params.providerWallet
+  ) {
+    return [];
+  }
+  const signer = createNoopSigner(wallet);
+  const [clientPda] = await findClientPda({
+    marketplace: params.marketplacePda,
+    authority: params.clientWallet,
+  });
+  const [providerPda] = await findProviderPda({
+    marketplace: params.marketplacePda,
+    authority: params.providerWallet,
+  });
+
+  const ix = await getReviewCounterpartyInstructionAsync({
+    reviewer: signer,
+    client: clientPda,
+    provider: providerPda,
+    agreement: params.agreementPda,
+    rating: params.rating,
+  });
+  return [ix];
 }

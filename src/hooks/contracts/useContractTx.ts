@@ -4,18 +4,24 @@ import type { Address, Instruction } from "@solana/kit";
 import { useCallback, useState } from "react";
 import { toast } from "react-toastify";
 
+import { useNetwork } from "@/hooks/useNetwork";
 import { useSignAndSendTx } from "@/hooks/useSignAndSendTx";
 import { useWalletContext } from "@/hooks/useWallet";
 import type { ContractActionResult } from "@/types/contracts";
+import type { SolanaRpcClient } from "@/types/network";
 
 export function useContractTx() {
   const { userWallet } = useWalletContext();
+  const { rpc } = useNetwork();
   const { handleSignAndSend, loading: txLoading } = useSignAndSendTx();
   const [building, setBuilding] = useState(false);
 
   const execute = useCallback(
     async (
-      buildInstructions: (wallet: Address) => Promise<Instruction[]>,
+      buildInstructions: (
+        wallet: Address,
+        rpc: SolanaRpcClient,
+      ) => Promise<Instruction[]>,
       successMessage: string,
     ): Promise<ContractActionResult> => {
       if (!userWallet) {
@@ -25,9 +31,9 @@ export function useContractTx() {
 
       setBuilding(true);
       try {
-        const instructions = await buildInstructions(userWallet);
+        const instructions = await buildInstructions(userWallet, rpc);
         if (instructions.length === 0) {
-          toast.info(`${successMessage} (instrucción mock pendiente de SDK)`);
+          toast.info(`${successMessage} (faltan cuentas on-chain para firmar)`);
           return { status: true, mocked: true };
         }
 
@@ -44,7 +50,7 @@ export function useContractTx() {
         setBuilding(false);
       }
     },
-    [handleSignAndSend, userWallet],
+    [handleSignAndSend, rpc, userWallet],
   );
 
   return { execute, loading: building || txLoading };

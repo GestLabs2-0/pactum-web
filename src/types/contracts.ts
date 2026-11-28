@@ -42,14 +42,22 @@ export interface CreateFixedAgreementParams {
 
 export interface AgreementActionParams {
   agreementPda: Address;
+  marketplacePda?: Address;
+  clientWallet?: Address;
+  providerWallet?: Address;
+  rentPayer?: Address;
 }
 
 export interface SubmitMilestoneTxParams {
   agreementPda: Address;
+  marketplacePda?: Address;
   deliverableHash: string;
 }
 
 export interface ReviewCounterpartyParams {
   agreementPda: Address;
+  marketplacePda?: Address;
+  clientWallet?: Address;
+  providerWallet?: Address;
   rating: number;
 }

@@ -52,7 +52,7 @@ export function useCreateOfferTx() {
   const createOffer = useCallback(
     (params: CreateOfferTxParams) =>
       execute(
-        (wallet) => buildCreateOfferIx(wallet, params),
+        (wallet, rpc) => buildCreateOfferIx(wallet, params, rpc),
         "Oferta registrada on-chain.",
       ),
     [execute],

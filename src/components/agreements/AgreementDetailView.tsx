@@ -1,5 +1,6 @@
 "use client";
 
+import { address, isAddress } from "@solana/kit";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -7,6 +8,12 @@ import { toast } from "react-toastify";
 import { AgreementStatusBadge } from "@/components/agreements/AgreementStatusBadge";
 import { DeliverableForm } from "@/components/agreements/DeliverableForm";
 import { ReviewForm } from "@/components/agreements/ReviewForm";
+import {
+  useApproveMilestone,
+  useProviderAcceptAgreement,
+  useReviewCounterparty,
+  useSubmitMilestone,
+} from "@/hooks/contracts/useAgreementContracts";
 import { useWalletContext } from "@/hooks/useWallet";
 import {
   FALLBACK_AGREEMENTS,
@@ -17,6 +24,7 @@ import type {
   AgreementItem,
   FixedAgreementStatus,
   SubmitDeliverableInput,
+  SubmitReviewInput,
 } from "@/types/agreement";
 
 const TIMELINE: FixedAgreementStatus[] = [
@@ -28,6 +36,11 @@ const TIMELINE: FixedAgreementStatus[] = [
 
 export function AgreementDetailView({ pda }: { pda: string }) {
   const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { acceptAgreement, loading: txAccept } = useProviderAcceptAgreement();
+  const { submitMilestone, loading: txSubmit } = useSubmitMilestone();
+  const { approveMilestone, loading: txApprove } = useApproveMilestone();
+  const { reviewCounterparty, loading: txReview } = useReviewCounterparty();
+
   const [agreement, setAgreement] = useState<AgreementItem>(
     () =>
       FALLBACK_AGREEMENTS.find((item) => item.pda === pda) ??
@@ -44,6 +57,12 @@ export function AgreementDetailView({ pda }: { pda: string }) {
   }, [getAccessToken, isAuthenticated, pda]);
 
   const handleAccept = async () => {
+    if (isAddress(agreement.pda)) {
+      const res = await acceptAgreement({
+        agreementPda: address(agreement.pda),
+      });
+      if (!res.status) return;
+    }
     setAgreement((prev) => ({ ...prev, status: "Funded" }));
     toast.success("Acuerdo aceptado y bono depositado en bóveda.");
   };
@@ -53,6 +72,13 @@ export function AgreementDetailView({ pda }: { pda: string }) {
     try {
       const token = isAuthenticated ? await getAccessToken() : null;
       const hash = await postAgreementDeliverable(agreement.pda, input, token);
+      if (isAddress(agreement.pda)) {
+        const res = await submitMilestone({
+          agreementPda: address(agreement.pda),
+          deliverableHash: hash,
+        });
+        if (!res.status) return;
+      }
       setAgreement((prev) => ({
         ...prev,
         status: "Submitted",
@@ -65,6 +91,12 @@ export function AgreementDetailView({ pda }: { pda: string }) {
   };
 
   const handleApprove = async () => {
+    if (isAddress(agreement.pda)) {
+      const res = await approveMilestone({
+        agreementPda: address(agreement.pda),
+      });
+      if (!res.status) return;
+    }
     setAgreement((prev) => ({ ...prev, status: "Completed" }));
     toast.success("Entrega aprobada y fondos liberados al proveedor.");
   };
@@ -74,7 +106,14 @@ export function AgreementDetailView({ pda }: { pda: string }) {
     toast.info("Disputa abierta. Los fondos permanecen congelados en escrow.");
   };
 
-  const handleReview = async () => {
+  const handleReview = async (input: SubmitReviewInput) => {
+    if (isAddress(agreement.pda)) {
+      const res = await reviewCounterparty({
+        agreementPda: address(agreement.pda),
+        rating: input.rating,
+      });
+      if (!res.status) return;
+    }
     setAgreement((prev) => ({
       ...prev,
       clientReviewed: prev.role === "client" ? true : prev.clientReviewed,
@@ -87,6 +126,7 @@ export function AgreementDetailView({ pda }: { pda: string }) {
     agreement.role === "client"
       ? agreement.clientReviewed
       : agreement.providerReviewed;
+  const anyLoading = busy || txAccept || txSubmit || txApprove || txReview;
 
   return (
     <div className="space-y-6">
@@ -109,11 +149,7 @@ export function AgreementDetailView({ pda }: { pda: string }) {
             return (
               <div
                 key={step}
-                className={`rounded-xl border px-3 py-2 font-mono text-xs ${
-                  reached
-                    ? "bg-[#EEF2FF] border-[#C7D2FE] text-[#4F46E5] font-semibold"
-                    : "bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]"
-                }`}
+                className={`rounded-xl border px-3 py-2 font-mono text-xs ${reached ? "bg-[#EEF2FF] border-[#C7D2FE] text-[#4F46E5] font-semibold" : "bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]"}`}
               >
                 {step}
               </div>
@@ -178,26 +214,32 @@ export function AgreementDetailView({ pda }: { pda: string }) {
         {agreement.status === "Pending" && agreement.role === "provider" && (
           <button
             type="button"
+            disabled={anyLoading}
             onClick={() => void handleAccept()}
-            className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
+            className="bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
           >
             Aceptar y depositar bono (${agreement.providerBondUsdc} USDC)
           </button>
         )}
         {agreement.status === "Funded" && agreement.role === "provider" && (
-          <DeliverableForm submitting={busy} onSubmit={handleDeliverable} />
+          <DeliverableForm
+            submitting={anyLoading}
+            onSubmit={handleDeliverable}
+          />
         )}
         {agreement.status === "Submitted" && agreement.role === "client" && (
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
+              disabled={anyLoading}
               onClick={() => void handleApprove()}
-              className="bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
+              className="bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
             >
               Aprobar entrega y liberar fondos
             </button>
             <button
               type="button"
+              disabled={anyLoading}
               onClick={() => void handleDispute()}
               className="border border-[#DC2626] text-[#DC2626] hover:bg-[#FEE2E2] text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
             >
@@ -206,7 +248,7 @@ export function AgreementDetailView({ pda }: { pda: string }) {
           </div>
         )}
         {agreement.status === "Completed" && !alreadyReviewed && (
-          <ReviewForm submitting={busy} onSubmit={handleReview} />
+          <ReviewForm submitting={anyLoading} onSubmit={handleReview} />
         )}
         {agreement.status === "Completed" && alreadyReviewed && (
           <p className="text-sm text-[#059669] font-medium">
