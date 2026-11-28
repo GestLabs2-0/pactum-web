@@ -14,7 +14,7 @@ import {
   useState,
 } from "react";
 
-import { API_URL } from "@/shared/constants";
+import { usersApi } from "@/lib/api/UsersApiCalls";
 import type { UserBackendProfile, WalletContextProps } from "@/types/wallet";
 
 const DEFAULT_WALLET_CONTEXT: WalletContextProps = {
@@ -92,12 +92,9 @@ export function WalletContextProvider({ children }: { children: ReactNode }) {
         setUserBackend(null);
         return;
       }
-      const res = await fetch(`${API_URL}/users/me`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = (await res.json()) as UserBackendProfile;
-        setUserBackend(data);
+      const result = await usersApi.me();
+      if (result.status && result.data) {
+        setUserBackend(result.data as unknown as UserBackendProfile);
       } else {
         setUserBackend(null);
       }
