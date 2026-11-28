@@ -11,6 +11,11 @@
     "ci": "pnpm run build && pnpm run lint"
   },
   "dependencies": {
+    "@GestLabs2-0/pactum-config": "^1.0.0",
+    "@GestLabs2-0/pactum-core": "^1.0.0",
+    "@GestLabs2-0/pactum-disputes": "^1.0.0",
+    "@GestLabs2-0/pactum-escrow": "^1.0.0",
+    "@GestLabs2-0/pactum-treasury": "^1.0.0",
     "@privy-io/react-auth": "^3.52.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
