@@ -1,8 +1,14 @@
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
 
+import { PACTUM_CONFIG_PROGRAM_ADDRESS } from "@GestLabs2-0/pactum-config";
+import { PACTUM_CORE_PROGRAM_ADDRESS } from "@GestLabs2-0/pactum-core";
+import { PACTUM_DISPUTES_PROGRAM_ADDRESS } from "@GestLabs2-0/pactum-disputes";
+import { PACTUM_ESCROW_PROGRAM_ADDRESS } from "@GestLabs2-0/pactum-escrow";
+import { PACTUM_TREASURY_PROGRAM_ADDRESS } from "@GestLabs2-0/pactum-treasury";
+
 const TOOLCHAIN_ROWS = [
-  { label: "SDK", value: "@GestLabs2-0/pactum-* · v1.0.0" },
+  { label: "SDK", value: "@GestLabs2-0/pactum-* · v1.0.2" },
   { label: "IDL", value: "target/idl/*.json" },
   { label: "CLI", value: "initialize-contracts" },
   { label: "Pruebas", value: "LiteSVM · cargo test" },
@@ -10,17 +16,11 @@ const TOOLCHAIN_ROWS = [
 ];
 
 const DEVNET_ADDRESSES = [
-  { label: "config", address: "9ESE5Ztpr8zWbLyXCyiB5QqcjxHghotT8zqJxD2S3zaT" },
-  { label: "core", address: "2u1JrVasLvuGR5s3n84p5yaitHU2PGa8VjWZ7P2Eescm" },
-  { label: "escrow", address: "68ipZiXiUhsaSYSqEM3619vXgKy5CqFmNE6rYzxrXu6a" },
-  {
-    label: "disputes",
-    address: "8vgDvWkdqhpGBPAczpmZ3DJahVgNN36soRnyw6MbfMCJ",
-  },
-  {
-    label: "treasury",
-    address: "HV16vUTaZ78bJP1CyH5KDWyx8NqS1MYSGdPkRsMcnSuY",
-  },
+  { label: "config", address: PACTUM_CONFIG_PROGRAM_ADDRESS },
+  { label: "core", address: PACTUM_CORE_PROGRAM_ADDRESS },
+  { label: "escrow", address: PACTUM_ESCROW_PROGRAM_ADDRESS },
+  { label: "disputes", address: PACTUM_DISPUTES_PROGRAM_ADDRESS },
+  { label: "treasury", address: PACTUM_TREASURY_PROGRAM_ADDRESS },
 ];
 
 export function DevelopersToolchainColumn() {

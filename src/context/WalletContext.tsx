@@ -1,7 +1,7 @@
 "use client";
 
 import { usePrivy } from "@privy-io/react-auth";
-import { useCreateWallet, useWallets } from "@privy-io/react-auth/solana";
+import { useWallets } from "@privy-io/react-auth/solana";
 import { address, isAddress } from "@solana/kit";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,7 +10,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 
@@ -44,17 +43,21 @@ export function FallbackWalletProvider({ children }: { children: ReactNode }) {
 
 export function WalletContextProvider({ children }: { children: ReactNode }) {
   const { ready, authenticated, login, logout, getAccessToken } = usePrivy();
-  const { wallets, ready: walletsReady } = useWallets();
-  const { createWallet } = useCreateWallet();
+  const { wallets } = useWallets();
   const router = useRouter();
 
   const [userBackend, setUserBackend] = useState<UserBackendProfile | null>(
     null,
   );
   const [isLoadingUser, setIsLoadingUser] = useState(false);
-  const creatingWalletRef = useRef(false);
 
-  const solanaWallet = useMemo(() => wallets[0] ?? null, [wallets]);
+  const solanaWallet = useMemo(() => {
+    if (wallets.length === 0) return null;
+    const externalWallet = wallets.find(
+      (w) => w.standardWallet.name.toLowerCase() !== "privy",
+    );
+    return externalWallet ?? wallets[0];
+  }, [wallets]);
 
   const userWallet = useMemo(() => {
     if (!solanaWallet?.address) return null;
@@ -62,21 +65,6 @@ export function WalletContextProvider({ children }: { children: ReactNode }) {
       ? address(solanaWallet.address)
       : null;
   }, [solanaWallet]);
-
-  // Auto-provision an embedded Solana wallet when authenticated without one.
-  useEffect(() => {
-    if (!ready || !authenticated || !walletsReady) return;
-    if (wallets.length > 0 || creatingWalletRef.current) return;
-
-    creatingWalletRef.current = true;
-    createWallet()
-      .catch((error) => {
-        console.error("Error auto-creating Solana wallet:", error);
-      })
-      .finally(() => {
-        creatingWalletRef.current = false;
-      });
-  }, [ready, authenticated, walletsReady, wallets.length, createWallet]);
 
   const refetchUser = useCallback(async () => {
     if (!authenticated) {

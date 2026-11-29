@@ -4,14 +4,18 @@ import { useCallback } from "react";
 
 import { useContractTx } from "@/hooks/contracts/useContractTx";
 import {
+  buildCloseOfferIx,
   buildCreateOfferIx,
   buildInitMarketplaceIx,
   buildInitRoleIx,
+  buildUpdateOfferIx,
 } from "@/lib/solana/pactumInstructions";
 import type {
+  CloseOfferParams,
   CreateOfferTxParams,
   InitMarketplaceParams,
   InitRoleParams,
+  UpdateOfferParams,
 } from "@/types/contracts";
 
 export function useInitMarketplace() {
@@ -35,7 +39,7 @@ export function useInitRole() {
   const initRole = useCallback(
     (params: InitRoleParams) =>
       execute(
-        (wallet) => buildInitRoleIx(wallet, params),
+        (wallet, rpc) => buildInitRoleIx(wallet, params, rpc),
         params.role === "client"
           ? "Perfil de Cliente registrado on-chain."
           : "Perfil de Proveedor registrado on-chain.",
@@ -59,4 +63,34 @@ export function useCreateOfferTx() {
   );
 
   return { createOffer, loading };
+}
+
+export function useUpdateOfferTx() {
+  const { execute, loading } = useContractTx();
+
+  const updateOffer = useCallback(
+    (params: UpdateOfferParams) =>
+      execute(
+        (wallet) => buildUpdateOfferIx(wallet, params),
+        "Oferta actualizada on-chain.",
+      ),
+    [execute],
+  );
+
+  return { updateOffer, loading };
+}
+
+export function useCloseOfferTx() {
+  const { execute, loading } = useContractTx();
+
+  const closeOffer = useCallback(
+    (params: CloseOfferParams) =>
+      execute(
+        (wallet) => buildCloseOfferIx(wallet, params),
+        "Oferta cerrada on-chain.",
+      ),
+    [execute],
+  );
+
+  return { closeOffer, loading };
 }

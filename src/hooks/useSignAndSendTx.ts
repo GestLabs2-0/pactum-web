@@ -72,6 +72,10 @@ export function useSignAndSendTx() {
 
       setLoading(true);
       try {
+        const programAddresses =
+          payload instanceof Uint8Array
+            ? undefined
+            : payload.map((ix) => ix.programAddress);
         const txBytes =
           payload instanceof Uint8Array
             ? payload
@@ -80,6 +84,7 @@ export function useSignAndSendTx() {
         const simulation = await simulateWireTransaction(
           rpc,
           toBase64Wire(txBytes),
+          programAddresses,
         );
 
         if (!simulation.ok) {

@@ -5,14 +5,19 @@ import { useCallback } from "react";
 import { useContractTx } from "@/hooks/contracts/useContractTx";
 import {
   buildApproveMilestoneIx,
+  buildCancelAgreementIx,
+  buildClaimMilestoneIx,
   buildCreateFixedAgreementIx,
+  buildProposeAgreementIx,
   buildProviderAcceptAgreementIx,
+  buildProviderRejectAgreementIx,
   buildReviewCounterpartyIx,
   buildSubmitMilestoneIx,
 } from "@/lib/solana/pactumInstructions";
 import type {
   AgreementActionParams,
   CreateFixedAgreementParams,
+  ProposeAgreementParams,
   ReviewCounterpartyParams,
   SubmitMilestoneTxParams,
 } from "@/types/contracts";
@@ -90,4 +95,64 @@ export function useReviewCounterparty() {
   );
 
   return { reviewCounterparty, loading };
+}
+
+export function useProposeAgreement() {
+  const { execute, loading } = useContractTx();
+
+  const proposeAgreement = useCallback(
+    (params: ProposeAgreementParams) =>
+      execute(
+        (wallet) => buildProposeAgreementIx(wallet, params),
+        "Propuesta de acuerdo enviada on-chain.",
+      ),
+    [execute],
+  );
+
+  return { proposeAgreement, loading };
+}
+
+export function useProviderRejectAgreement() {
+  const { execute, loading } = useContractTx();
+
+  const rejectAgreement = useCallback(
+    (params: AgreementActionParams) =>
+      execute(
+        (wallet) => buildProviderRejectAgreementIx(wallet, params),
+        "Acuerdo rechazado y fondos devueltos.",
+      ),
+    [execute],
+  );
+
+  return { rejectAgreement, loading };
+}
+
+export function useCancelAgreement() {
+  const { execute, loading } = useContractTx();
+
+  const cancelAgreement = useCallback(
+    (params: AgreementActionParams) =>
+      execute(
+        (wallet) => buildCancelAgreementIx(wallet, params),
+        "Acuerdo cancelado on-chain.",
+      ),
+    [execute],
+  );
+
+  return { cancelAgreement, loading };
+}
+
+export function useClaimMilestone() {
+  const { execute, loading } = useContractTx();
+
+  const claimMilestone = useCallback(
+    (params: AgreementActionParams) =>
+      execute(
+        (wallet) => buildClaimMilestoneIx(wallet, params),
+        "Hito reclamado y fondos liberados.",
+      ),
+    [execute],
+  );
+
+  return { claimMilestone, loading };
 }

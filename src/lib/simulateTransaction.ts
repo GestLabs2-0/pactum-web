@@ -1,7 +1,54 @@
-import type { Base64EncodedWireTransaction } from "@solana/kit";
+import type { Address, Base64EncodedWireTransaction } from "@solana/kit";
 
+import {
+  getPactumConfigErrorMessage,
+  PACTUM_CONFIG_PROGRAM_ADDRESS,
+} from "@GestLabs2-0/pactum-config";
+import {
+  getPactumCoreErrorMessage,
+  PACTUM_CORE_PROGRAM_ADDRESS,
+} from "@GestLabs2-0/pactum-core";
+import {
+  getPactumDisputesErrorMessage,
+  PACTUM_DISPUTES_PROGRAM_ADDRESS,
+} from "@GestLabs2-0/pactum-disputes";
+import {
+  getPactumEscrowErrorMessage,
+  PACTUM_ESCROW_PROGRAM_ADDRESS,
+} from "@GestLabs2-0/pactum-escrow";
+import {
+  getPactumTreasuryErrorMessage,
+  PACTUM_TREASURY_PROGRAM_ADDRESS,
+} from "@GestLabs2-0/pactum-treasury";
 import type { SolanaRpcClient } from "@/types/network";
 import type { SimulationResult } from "@/types/transaction";
+
+const PROGRAM_ERROR_MAPPERS: Record<string, (code: never) => string> = {
+  [PACTUM_CONFIG_PROGRAM_ADDRESS]: getPactumConfigErrorMessage,
+  [PACTUM_CORE_PROGRAM_ADDRESS]: getPactumCoreErrorMessage,
+  [PACTUM_ESCROW_PROGRAM_ADDRESS]: getPactumEscrowErrorMessage,
+  [PACTUM_DISPUTES_PROGRAM_ADDRESS]: getPactumDisputesErrorMessage,
+  [PACTUM_TREASURY_PROGRAM_ADDRESS]: getPactumTreasuryErrorMessage,
+};
+
+function decodeCustomProgramError(
+  code: number,
+  programAddress?: Address,
+): string | undefined {
+  if (programAddress && programAddress in PROGRAM_ERROR_MAPPERS) {
+    const msg = PROGRAM_ERROR_MAPPERS[programAddress](code as never);
+    if (msg) return msg;
+  }
+  for (const mapper of Object.values(PROGRAM_ERROR_MAPPERS)) {
+    try {
+      const msg = mapper(code as never);
+      if (msg) return msg;
+    } catch {
+      // Ignore out-of-range error codes for other programs
+    }
+  }
+  return undefined;
+}
 
 export const DEFAULT_SIMULATION_ERROR =
   "No pudimos validar tu transacción on-chain. Inténtalo de nuevo.";
@@ -29,6 +76,7 @@ const INSTRUCTION_ERROR_MESSAGES: Record<string, string> = {
 function parseSimulationError(
   err: unknown,
   logs?: readonly string[] | null,
+  programAddresses?: readonly Address[],
 ): { code?: string; message: string; logs?: string[] } {
   const logList = logs ? [...logs] : undefined;
 
@@ -41,7 +89,7 @@ function parseSimulationError(
   }
 
   if (err && typeof err === "object" && "InstructionError" in err) {
-    const [, detail] = (err as { InstructionError: [number, unknown] })
+    const [ixIndex, detail] = (err as { InstructionError: [number, unknown] })
       .InstructionError;
     if (typeof detail === "string" && detail in INSTRUCTION_ERROR_MESSAGES) {
       return {
@@ -49,6 +97,20 @@ function parseSimulationError(
         message: INSTRUCTION_ERROR_MESSAGES[detail],
         logs: logList,
       };
+    }
+    if (detail && typeof detail === "object" && "Custom" in detail) {
+      const customCode = Number((detail as { Custom: number | bigint }).Custom);
+      const decoded = decodeCustomProgramError(
+        customCode,
+        programAddresses?.[ixIndex],
+      );
+      if (decoded) {
+        return {
+          code: String(customCode),
+          message: decoded,
+          logs: logList,
+        };
+      }
     }
   }
 
@@ -71,6 +133,7 @@ function parseSimulationError(
 export async function simulateWireTransaction(
   rpc: SolanaRpcClient,
   wireBase64: Base64EncodedWireTransaction,
+  programAddresses?: readonly Address[],
 ): Promise<SimulationResult> {
   try {
     const response = await rpc
@@ -83,7 +146,11 @@ export async function simulateWireTransaction(
     if (response.value.err) {
       return {
         ok: false,
-        error: parseSimulationError(response.value.err, response.value.logs),
+        error: parseSimulationError(
+          response.value.err,
+          response.value.logs,
+          programAddresses,
+        ),
       };
     }
 
