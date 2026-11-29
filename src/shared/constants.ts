@@ -7,8 +7,10 @@ export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? "";
 export const HAS_PRIVY =
   Boolean(PRIVY_APP_ID) && PRIVY_APP_ID !== "your-privy-app-id";
 
-export const API_URL =
+export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+
+export const API_URL = `${API_BASE_URL.replace(/\/+$/, "")}/api/v1.0`;
 
 export const DEFAULT_NETWORK = (process.env.NEXT_PUBLIC_SOLANA_CLUSTER ??
   "devnet") as ClusterNames;

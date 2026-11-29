@@ -24,6 +24,7 @@
     "@tabler/icons-react": "^3.53.0",
     "@tanstack/react-form": "^1.33.6",
     "@types/three": "^0.187.0",
+    "axios": "^1.21.1",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
