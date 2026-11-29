@@ -5,18 +5,18 @@ interface AgreementStatusBadgeProps {
 }
 
 const STATUS_STYLES: Record<FixedAgreementStatus, string> = {
-  Pending: "text-[#B45309] bg-[#FEF3C7] border-[#FDE68A]",
-  Funded: "text-[#4F46E5] bg-[#EEF2FF] border-[#C7D2FE]",
-  Submitted: "text-[#0369A1] bg-[#E0F2FE] border-[#BAE6FD]",
-  Completed: "text-[#059669] bg-[#ECFDF5] border-[#A7F3D0]",
-  Disputed: "text-[#DC2626] bg-[#FEE2E2] border-[#FECACA]",
-  Cancelled: "text-[#64748B] bg-[#F1F5F9] border-[#E2E8F0]",
+  Pending: "text-[#331E36] bg-[#ECFEE8] border-[#331E36]/20",
+  Funded: "text-[#331E36] bg-[#C2EFEB] border-[#331E36]/15",
+  Submitted: "text-[#ECFEE8] bg-[#41337A] border-[#41337A]",
+  Completed: "text-[#331E36] bg-[#C2EFEB] border-[#331E36]/20",
+  Disputed: "text-[#ECFEE8] bg-[#331E36] border-[#331E36]",
+  Cancelled: "text-[#331E36]/60 bg-[#ECFEE8] border-[#331E36]/15",
 };
 
 export function AgreementStatusBadge({ status }: AgreementStatusBadgeProps) {
   return (
     <span
-      className={`font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[status]}`}
+      className={`font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[status]}`}
     >
       {status}
     </span>
