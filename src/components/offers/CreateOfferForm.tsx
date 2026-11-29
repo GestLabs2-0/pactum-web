@@ -49,13 +49,13 @@ export function CreateOfferForm({
         e.preventDefault();
         void form.handleSubmit();
       }}
-      className="bg-white border border-[#E3E8EE] rounded-2xl p-6 space-y-4 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"
+      className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 space-y-4"
     >
       <div>
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A]">
+        <h2 className="landing-display text-lg font-medium text-[#331E36]">
           Publicar nueva oferta como Proveedor
         </h2>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-[#331E36]/65 mt-0.5">
           El borrador genera su hash de contenido antes de registrarse on-chain.
         </p>
       </div>
@@ -77,7 +77,7 @@ export function CreateOfferForm({
                 placeholder="Ej. Integración de pagos USDC en Next.js"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -97,7 +97,7 @@ export function CreateOfferForm({
                 type="text"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -142,7 +142,7 @@ export function CreateOfferForm({
                 min={1}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -163,7 +163,7 @@ export function CreateOfferForm({
                 min={0}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -184,7 +184,7 @@ export function CreateOfferForm({
                 min={0}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}

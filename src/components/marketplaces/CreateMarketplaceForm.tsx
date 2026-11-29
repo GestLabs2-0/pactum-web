@@ -39,13 +39,13 @@ export function CreateMarketplaceForm({
         e.preventDefault();
         void form.handleSubmit();
       }}
-      className="bg-white border border-[#E3E8EE] rounded-2xl p-6 space-y-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"
+      className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 space-y-5"
     >
       <div>
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A]">
+        <h2 className="landing-display text-lg font-medium text-[#331E36]">
           Crear nuevo marketplace
         </h2>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-[#331E36]/65 mt-0.5">
           Define las reglas de disputa y verificación para este mercado.
         </p>
       </div>
@@ -56,7 +56,7 @@ export function CreateMarketplaceForm({
             <div>
               <label
                 htmlFor="marketplace-name"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[#331E36]/80 mb-1.5"
               >
                 Nombre del mercado
               </label>
@@ -67,7 +67,7 @@ export function CreateMarketplaceForm({
                 placeholder="Ej. Servicios Legales Web3"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] bg-white"
+                className="w-full rounded-xl border border-[#331E36]/20 px-3.5 py-2 text-sm text-[#331E36] bg-[#ECFEE8]"
               />
             </div>
           )}
@@ -78,7 +78,7 @@ export function CreateMarketplaceForm({
             <div>
               <label
                 htmlFor="marketplace-dispute-mode"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[#331E36]/80 mb-1.5"
               >
                 Modo de disputas
               </label>
@@ -88,7 +88,7 @@ export function CreateMarketplaceForm({
                 onChange={(e) =>
                   field.handleChange(e.target.value as DisputeMode)
                 }
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] bg-white"
+                className="w-full rounded-xl border border-[#331E36]/20 px-3.5 py-2 text-sm text-[#331E36] bg-[#ECFEE8]"
               >
                 <option value="Hybrid">Híbrido (Jurado + Integrador)</option>
                 <option value="DecentralizedJury">
@@ -105,7 +105,7 @@ export function CreateMarketplaceForm({
             <div>
               <label
                 htmlFor="marketplace-jury-fee"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[#331E36]/80 mb-1.5"
               >
                 Tarifa mínima de jurado (USDC)
               </label>
@@ -115,26 +115,26 @@ export function CreateMarketplaceForm({
                 min={1}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] bg-white"
+                className="w-full rounded-xl border border-[#331E36]/20 px-3.5 py-2 text-sm text-[#331E36] bg-[#ECFEE8]"
               />
             </div>
           )}
         </form.Field>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#F1F5F9]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#331E36]/12">
         <form.Field name="clientRequiresKyc">
           {(field) => (
             <label
               htmlFor="marketplace-kyc"
-              className="inline-flex items-center gap-2 text-sm text-[#334155] cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm text-[#331E36]/80 cursor-pointer"
             >
               <input
                 id="marketplace-kyc"
                 type="checkbox"
                 checked={field.state.value}
                 onChange={(e) => field.handleChange(e.target.checked)}
-                className="rounded border-[#CBD5E1]"
+                className="rounded border-[#331E36]/30 accent-[#41337A]"
               />
               <span>Exigir verificación de identidad (SAS Attestation)</span>
             </label>
@@ -144,7 +144,7 @@ export function CreateMarketplaceForm({
         <button
           type="submit"
           disabled={submitting}
-          className="bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors cursor-pointer"
+          className="bg-[#331E36] hover:bg-[#41337A] disabled:opacity-60 text-[#ECFEE8] text-sm font-medium px-5 py-2 rounded-full transition-colors cursor-pointer"
         >
           {submitting ? "Creando…" : "Publicar mercado"}
         </button>
