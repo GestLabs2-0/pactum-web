@@ -2,26 +2,45 @@ import type { Address } from "@solana/kit";
 import {
   getAddressEncoder,
   getProgramDerivedAddress,
+  getU32Encoder,
   getU64Encoder,
   getUtf8Encoder,
 } from "@solana/kit";
 
-import { findPlatformVaultPda } from "@GestLabs2-0/pactum-config";
+import {
+  findGlobalConfigPda,
+  findPlatformVaultPda,
+} from "@GestLabs2-0/pactum-config";
 import {
   findClientPda,
+  findCoreConfigPda,
+  findJudgePda,
+  findMarketplacePda,
   findProviderPda,
+  findUserMainPda,
   PACTUM_CORE_PROGRAM_ADDRESS,
 } from "@GestLabs2-0/pactum-core";
 import {
+  findDisputePda,
+  findJuryBoardPda,
+  findJuryPoolPda,
+} from "@GestLabs2-0/pactum-disputes";
+import {
+  findEscrowConfigPda,
   findEscrowVaultPda,
   PACTUM_ESCROW_PROGRAM_ADDRESS,
 } from "@GestLabs2-0/pactum-escrow";
+import {
+  findConfigPda,
+  findJudgeStakeVaultPda,
+} from "@GestLabs2-0/pactum-treasury";
 import {
   ASSOCIATED_TOKEN_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
 } from "@/shared/constants";
 
 const addressEncoder = getAddressEncoder();
+const u32Encoder = getU32Encoder();
 const u64Encoder = getU64Encoder();
 const utf8Encoder = getUtf8Encoder();
 
@@ -42,14 +61,14 @@ export async function getAssociatedTokenAddress(
 
 export async function findOfferPda(
   provider: Address,
-  offerId: bigint | number,
+  offerId: number,
 ): Promise<Address> {
   const [pda] = await getProgramDerivedAddress({
     programAddress: PACTUM_CORE_PROGRAM_ADDRESS,
     seeds: [
       utf8Encoder.encode("offer"),
       addressEncoder.encode(provider),
-      u64Encoder.encode(BigInt(offerId)),
+      u32Encoder.encode(offerId),
     ],
   });
   return pda;
@@ -88,7 +107,18 @@ export function toFixedBytes32(input: string): Uint8Array {
 
 export {
   findClientPda,
+  findConfigPda,
+  findCoreConfigPda,
+  findDisputePda,
+  findEscrowConfigPda,
   findEscrowVaultPda,
+  findGlobalConfigPda,
+  findJudgePda,
+  findJudgeStakeVaultPda,
+  findJuryBoardPda,
+  findJuryPoolPda,
+  findMarketplacePda,
   findPlatformVaultPda,
   findProviderPda,
+  findUserMainPda,
 };
