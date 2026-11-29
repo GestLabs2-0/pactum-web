@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { CreateOfferForm } from "@/components/offers/CreateOfferForm";
 import { OfferCard } from "@/components/offers/OfferCard";
+import { OfferCardSkeleton } from "@/components/offers/OfferCardSkeleton";
 import { useOffers } from "@/hooks/useOffers";
 import type { MarketWorkspaceMode } from "@/types/offer";
 
@@ -14,7 +15,7 @@ interface MarketplaceOffersWorkspaceProps {
 export function MarketplaceOffersWorkspace({
   marketplacePda,
 }: MarketplaceOffersWorkspaceProps) {
-  const { offers, loading, submitting, createOffer, fundOffer } =
+  const { offers, loading, error, submitting, createOffer, fundOffer } =
     useOffers(marketplacePda);
 
   const [mode, setMode] = useState<MarketWorkspaceMode>("client");
@@ -108,8 +109,14 @@ export function MarketplaceOffersWorkspace({
       )}
 
       {loading ? (
-        <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65 font-mono">
-          Cargando ofertas del mercado…
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <OfferCardSkeleton />
+          <OfferCardSkeleton />
+          <OfferCardSkeleton />
+        </div>
+      ) : error ? (
+        <div className="bg-red-50 border border-red-200 rounded-[20px] p-8 text-sm text-red-700">
+          {error}
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65">
