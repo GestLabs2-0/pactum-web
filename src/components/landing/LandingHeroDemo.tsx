@@ -5,7 +5,7 @@ import { LandingHeroDiagram } from "@/components/landing/LandingHeroDiagram";
 
 export function LandingHeroDemo() {
   return (
-    <div className="mt-6 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[760px_480px] lg:gap-10">
+    <div className="mt-6 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[760px_480px] lg:gap-10 mb-8 mx-10">
       <div className="relative">
         <div
           aria-hidden="true"
