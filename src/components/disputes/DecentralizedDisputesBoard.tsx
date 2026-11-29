@@ -122,58 +122,58 @@ export function DecentralizedDisputesBoard() {
         {filtered.map((item) => (
           <article
             key={item.pda}
-            className="bg-white border border-[#E3E8EE] rounded-2xl p-6 flex flex-col justify-between gap-4"
+            className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 flex flex-col justify-between gap-4"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#4F46E5]">
+                <span className="text-xs font-medium text-[#41337A]">
                   {item.marketplaceName}
                 </span>
-                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#0F172A]">
+                <span className="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C2EFEB] text-[#331E36]">
                   {item.stage}
                 </span>
               </div>
-              <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A]">
+              <h3 className="landing-display text-lg font-medium text-[#331E36]">
                 {item.offerTitle}
               </h3>
-              <div className="font-mono text-xs text-[#475569]">
+              <div className="font-mono tnum text-xs text-[#331E36]/75">
                 Escrow: ${item.lockedAmountUsdc} USDC · Jury fee: $
                 {item.juryFeeUsdc} USDC
               </div>
-              <div className="font-mono text-xs text-[#64748B]">
+              <div className="font-mono tnum text-xs text-[#331E36]/60">
                 Votos — Cliente: {item.votesClient} · Proveedor:{" "}
                 {item.votesProvider}
               </div>
             </div>
 
-            <div className="space-y-2.5 pt-4 border-t border-[#F1F5F9]">
+            <div className="space-y-2.5 pt-4 border-t border-[#331E36]/12">
               {item.stage === "JuryPool" && !item.userVote && (
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => handleVote(item.pda, "client")}
-                    className="border border-[#CBD5E1] hover:border-[#4F46E5] text-[#0F172A] text-xs font-semibold py-2 rounded-lg cursor-pointer"
+                    className="border border-[#331E36]/20 bg-[#ECFEE8] hover:border-[#41337A] text-[#331E36] text-xs font-medium py-2 rounded-full cursor-pointer"
                   >
                     Votar Cliente
                   </button>
                   <button
                     type="button"
                     onClick={() => handleVote(item.pda, "provider")}
-                    className="border border-[#CBD5E1] hover:border-[#4F46E5] text-[#0F172A] text-xs font-semibold py-2 rounded-lg cursor-pointer"
+                    className="border border-[#331E36]/20 bg-[#ECFEE8] hover:border-[#41337A] text-[#331E36] text-xs font-medium py-2 rounded-full cursor-pointer"
                   >
                     Votar Proveedor
                   </button>
                 </div>
               )}
               {item.userVote && (
-                <div className="font-mono text-[11px] text-[#059669] text-center">
+                <div className="font-mono text-[11px] text-[#41337A] font-medium text-center">
                   Tu voto:{" "}
                   {item.userVote === "client" ? "Cliente ✓" : "Proveedor ✓"}
                 </div>
               )}
               <Link
                 href={`/disputes/${item.pda}`}
-                className="block w-full text-center bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold py-2.5 rounded-lg"
+                className="block w-full text-center bg-[#331E36] hover:bg-[#41337A] text-[#ECFEE8] text-xs font-medium py-2.5 rounded-full transition-colors"
               >
                 Ver evidencia y chat →
               </Link>
