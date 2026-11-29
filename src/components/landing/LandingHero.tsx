@@ -2,7 +2,6 @@ import { IconArrowRight } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 
-
 export function LandingHero() {
   return (
     <section className="relative w-full overflow-hidden min-h-[70vh] flex items-center">
@@ -52,7 +51,6 @@ export function LandingHero() {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
