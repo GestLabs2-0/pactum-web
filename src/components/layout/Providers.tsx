@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { UserMainInitializer } from "@/components/layout/UserMainInitializer";
 import { NetworkContextProvider } from "@/context/NetworkContext";
 import {
   FallbackWalletProvider,
@@ -55,7 +56,10 @@ export function Providers({ children }: { children: ReactNode }) {
             },
           }}
         >
-          <WalletContextProvider>{children}</WalletContextProvider>
+          <WalletContextProvider>
+            <UserMainInitializer />
+            {children}
+          </WalletContextProvider>
         </PrivyProvider>
       ) : (
         <FallbackWalletProvider>{children}</FallbackWalletProvider>
