@@ -4,33 +4,16 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 import { useWalletContext } from "@/hooks/useWallet";
-import { requestTestingAttestation, syncUserProfile } from "@/lib/api/profile";
+import { usersApi } from "@/lib/api/UsersApiCalls";
 import type { ProfileRoleSummary, SyncUserInput } from "@/types/profile";
-
-const DEFAULT_ROLES: ProfileRoleSummary[] = [
-  {
-    marketplaceName: "Servicios Digitales & Diseño",
-    marketplacePda: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
-    role: "Provider",
-    completedAgreements: 3,
-    score: 4.9,
-  },
-  {
-    marketplaceName: "Logística & Carga Internacional",
-    marketplacePda: "9mPqRs4TuvWxYz1234567890AbCdEfGhIjKlMnOpQrSt",
-    role: "Client",
-    completedAgreements: 1,
-    score: 5.0,
-  },
-];
 
 export function useProfile() {
   const {
     userWallet,
     isAuthenticated,
     login,
-    getAccessToken,
     userBackend,
+    isLoadingUser,
     refetchUser,
   } = useWalletContext();
 
@@ -57,47 +40,66 @@ export function useProfile() {
     async (input: SyncUserInput) => {
       setSaving(true);
       try {
-        const token = isAuthenticated ? await getAccessToken() : null;
-        const updated = await syncUserProfile(input, token);
-        setName(updated.name ?? input.name);
-        setEmail(updated.email ?? input.email);
+        const result = await usersApi.sync({
+          name: input.name,
+          email: input.email,
+          walletAddress: userWallet ?? undefined,
+        });
+
+        if (!result.status || !result.data) {
+          const msg = Array.isArray(result.message)
+            ? result.message.join(", ")
+            : result.message || "No se pudo guardar el perfil.";
+          toast.error(msg);
+          return;
+        }
+
+        setName(result.data.name ?? input.name);
+        setEmail(result.data.email ?? input.email);
         if (isAuthenticated) await refetchUser();
         toast.success("Perfil actualizado correctamente.");
-      } catch {
-        toast.error("No se pudo guardar el perfil.");
       } finally {
         setSaving(false);
       }
     },
-    [getAccessToken, isAuthenticated, refetchUser],
+    [isAuthenticated, refetchUser, userWallet],
   );
 
   const handleIssueAttestation = useCallback(async () => {
     setAttesting(true);
     try {
-      const token = isAuthenticated ? await getAccessToken() : null;
-      const result = await requestTestingAttestation(token);
-      setIsVerified(result.isVerified);
-      setAttestation(result.attestation);
+      const result = await usersApi.issueAttestation();
+
+      if (!result.status || !result.data) {
+        const msg = Array.isArray(result.message)
+          ? result.message.join(", ")
+          : result.message || "No se pudo emitir el attestation.";
+        toast.error(msg);
+        return;
+      }
+
+      setIsVerified(result.data.isVerified);
+      setAttestation(result.data.attestation);
       if (isAuthenticated) await refetchUser();
       toast.success("Attestation SAS emitido para pruebas.");
-    } catch {
-      toast.error("No se pudo emitir el attestation.");
     } finally {
       setAttesting(false);
     }
-  }, [getAccessToken, isAuthenticated, refetchUser]);
+  }, [isAuthenticated, refetchUser]);
+
+  const roles: ProfileRoleSummary[] = [];
 
   return {
     userWallet,
     isAuthenticated,
+    isLoading: isLoadingUser,
     login,
     name,
     email,
     isVerified,
     attestation,
     userMainAcc: userBackend?.userMainAcc ?? null,
-    roles: DEFAULT_ROLES,
+    roles,
     saving,
     attesting,
     handleSync,
