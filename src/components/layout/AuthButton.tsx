@@ -13,7 +13,7 @@ export function AuthButton() {
     return (
       <Link
         href="/marketplaces"
-        className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold px-4 py-1.5 text-sm rounded-lg transition-colors"
+        className="inline-flex h-9 items-center rounded-full bg-[#331E36] px-4 text-[14px] font-medium text-[#ECFEE8] transition-colors hover:bg-[#41337A]"
       >
         Explorar mercados
       </Link>
@@ -22,7 +22,7 @@ export function AuthButton() {
 
   if (!ready) {
     return (
-      <span className="bg-[#EEF2FF] text-[#4F46E5] font-mono text-xs font-semibold px-4 py-1.5 rounded-lg">
+      <span className="inline-flex h-8 items-center rounded-full bg-[#C2EFEB] px-3.5 font-mono text-xs font-medium text-[#331E36]">
         Cargando…
       </span>
     );
@@ -38,14 +38,14 @@ export function AuthButton() {
       <div className="flex items-center gap-2">
         <Link
           href="/profile"
-          className="border border-[#E3E8EE] hover:border-[#4F46E5] text-[#0F172A] font-mono text-xs px-3 py-1.5 rounded-lg transition-colors"
+          className="rounded-full border border-[#331E36]/20 bg-[#F7FFF3] px-3.5 py-1.5 font-mono text-xs text-[#331E36] transition-colors hover:border-[#41337A]"
         >
           {label}
         </Link>
         <button
           type="button"
           onClick={() => void logout()}
-          className="text-xs font-medium text-[#64748B] hover:text-[#0F172A] px-2 py-1.5 transition-colors cursor-pointer"
+          className="cursor-pointer px-2 py-1.5 text-xs font-medium text-[#331E36]/70 transition-colors hover:text-[#331E36]"
         >
           Salir
         </button>
@@ -57,9 +57,9 @@ export function AuthButton() {
     <button
       type="button"
       onClick={login}
-      className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold px-4 py-1.5 text-sm rounded-lg transition-colors cursor-pointer"
+      className="inline-flex h-9 cursor-pointer items-center rounded-full bg-[#331E36] px-4 text-[14px] font-medium text-[#ECFEE8] transition-colors hover:bg-[#41337A]"
     >
-      Conectar con Privy
+      Conectar cuenta
     </button>
   );
 }

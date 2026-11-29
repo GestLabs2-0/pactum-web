@@ -1,58 +1,87 @@
 "use client";
 
+import { IconRoute } from "@tabler/icons-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import { AuthButton } from "@/components/layout/AuthButton";
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed top-4 inset-x-0 z-40 px-4 md:px-10 pointer-events-none">
-      <div className="pointer-events-auto max-w-6xl mx-auto h-14 px-5 flex items-center justify-between rounded-2xl bg-white/80 backdrop-blur-md border border-[#E3E8EE]/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 font-[family-name:var(--font-display)] font-extrabold text-base sm:text-lg tracking-tight text-[#0F172A]"
+    <>
+      <div aria-hidden="true" className="h-16" />
+      <header
+        className={`fixed inset-x-0 z-40 transition-all duration-300 pointer-events-none ${
+          scrolled ? "top-4 px-4 md:px-10" : "top-0 px-0"
+        }`}
+      >
+        <div
+          className={`pointer-events-auto mx-auto flex items-center justify-between transition-all duration-300 ${
+            scrolled
+              ? "h-14 max-w-6xl rounded-2xl border border-[#331E36]/15 bg-[#ECFEE8]/85 px-5 backdrop-blur-md shadow-[0_8px_30px_rgba(51,30,54,0.08)]"
+              : "h-16 max-w-[1360px] border-b border-[#331E36]/15 bg-[#ECFEE8] px-5 lg:px-10"
+          }`}
         >
-          <span>PACTUM</span>
-          <span className="bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-mono text-[10px] font-semibold px-2 py-0.5 rounded">
-            MVP
-          </span>
-        </Link>
+          <Link className="flex items-center gap-2.5" href="/">
+            <span
+              className="flex h-6 w-6 items-center justify-center rounded-[6px]"
+              style={{ background: "#331E36", color: "#ECFEE8" }}
+            >
+              <IconRoute size={13} stroke={2} />
+            </span>
+            <span className="landing-display text-[15px] font-semibold tracking-[0.16em] text-[#331E36]">
+              PACTUM
+            </span>
+          </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-[#475569]">
-          <Link
-            href="/marketplaces"
-            className="hover:text-[#0F172A] transition-colors"
-          >
-            Mercados
-          </Link>
-          <Link
-            href="/agreements"
-            className="hover:text-[#0F172A] transition-colors"
-          >
-            Acuerdos
-          </Link>
-          <Link
-            href="/disputes"
-            className="hover:text-[#0F172A] transition-colors"
-          >
-            Disputas
-          </Link>
-          <Link
-            href="/profile"
-            className="hover:text-[#0F172A] transition-colors"
-          >
-            Perfil
-          </Link>
-        </nav>
+          <nav className="hidden items-center gap-7 text-[14px] md:flex">
+            <Link
+              className="text-[#331E36]/75 transition-colors hover:text-[#331E36]"
+              href="/marketplaces"
+            >
+              Mercados
+            </Link>
+            <Link
+              className="text-[#331E36]/75 transition-colors hover:text-[#331E36]"
+              href="/agreements"
+            >
+              Acuerdos
+            </Link>
+            <Link
+              className="text-[#331E36]/75 transition-colors hover:text-[#331E36]"
+              href="/disputes"
+            >
+              Disputas
+            </Link>
+            <Link
+              className="text-[#331E36]/75 transition-colors hover:text-[#331E36]"
+              href="/profile"
+            >
+              Perfil
+            </Link>
+          </nav>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-[#059669] bg-[#ECFDF5]/90 border border-[#A7F3D0] px-2.5 py-1 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-            DEVNET
-          </span>
-          <AuthButton />
+          <div className="flex items-center gap-3">
+            <span className="hidden items-center gap-1.5 text-[14px] text-[#331E36]/70 sm:flex">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: "#331E36" }}
+              />
+              Devnet
+            </span>
+            <AuthButton />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

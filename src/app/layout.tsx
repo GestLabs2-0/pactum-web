@@ -56,7 +56,7 @@ export default function RootLayout({
       lang="es"
       className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${readexPro.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[#F6F8FA] text-[#0F172A] font-sans">
+      <body className="min-h-full bg-[#ECFEE8] text-[#331E36] landing-shell">
         <Providers>{children}</Providers>
       </body>
     </html>
