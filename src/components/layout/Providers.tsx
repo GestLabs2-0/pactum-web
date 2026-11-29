@@ -10,7 +10,8 @@ import {
   FallbackWalletProvider,
   WalletContextProvider,
 } from "@/context/WalletContext";
-import { HAS_PRIVY, PRIVY_APP_ID } from "@/shared/constants";
+import { HAS_PRIVY, PRIVY_APP_ID, RPC_URL, WS_RPC_URL } from "@/shared/constants";
+import { createSolanaRpc, createSolanaRpcSubscriptions } from "@solana/kit";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -23,8 +24,15 @@ export function Providers({ children }: { children: ReactNode }) {
             appearance: {
               theme: "light",
               accentColor: "#4F46E5",
+            }, solana: {
+              "rpcs": {
+                "solana:devnet": {
+                  rpc: createSolanaRpc(RPC_URL),
+                  rpcSubscriptions: createSolanaRpcSubscriptions(WS_RPC_URL)
+                }
+              }
             },
-            loginMethods: ["email", "wallet", "google"],
+            loginMethods: ["email", "wallet"],
             embeddedWallets: {
               solana: {
                 createOnLogin: "users-without-wallets",
