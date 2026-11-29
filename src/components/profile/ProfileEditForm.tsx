@@ -42,13 +42,13 @@ export function ProfileEditForm({
         e.preventDefault();
         void form.handleSubmit();
       }}
-      className="bg-white border border-[#E3E8EE] rounded-2xl p-6 space-y-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+      className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 space-y-4"
     >
       <div>
-        <span className="font-mono text-[11px] font-semibold text-[#4F46E5] uppercase">
+        <span className="font-mono text-[11px] font-medium text-[#41337A] uppercase">
           Datos off-chain
         </span>
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A] mt-0.5">
+        <h2 className="landing-display text-lg font-medium text-[#331E36] mt-0.5">
           Información de contacto
         </h2>
       </div>
@@ -59,7 +59,7 @@ export function ProfileEditForm({
             <div>
               <label
                 htmlFor="profile-name"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[#331E36]/80 mb-1.5"
               >
                 Nombre o alias
               </label>
@@ -69,7 +69,7 @@ export function ProfileEditForm({
                 placeholder="Ej. Estudio Sol"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -80,7 +80,7 @@ export function ProfileEditForm({
             <div>
               <label
                 htmlFor="profile-email"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[#331E36]/80 mb-1.5"
               >
                 Correo electrónico
               </label>
@@ -90,7 +90,7 @@ export function ProfileEditForm({
                 placeholder="equipo@ejemplo.com"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#331E36]/20 bg-[#ECFEE8] px-3.5 py-2 text-sm text-[#331E36]"
               />
             </div>
           )}
@@ -101,7 +101,7 @@ export function ProfileEditForm({
         <button
           type="submit"
           disabled={saving}
-          className="bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
+          className="bg-[#331E36] hover:bg-[#41337A] disabled:opacity-60 text-[#ECFEE8] text-xs font-medium px-5 py-2.5 rounded-full cursor-pointer"
         >
           {saving ? "Guardando…" : "Guardar cambios"}
         </button>

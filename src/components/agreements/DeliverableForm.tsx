@@ -34,9 +34,9 @@ export function DeliverableForm({
         e.preventDefault();
         void form.handleSubmit();
       }}
-      className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 space-y-4"
+      className="bg-[#ECFEE8] border border-[#331E36]/14 rounded-[14px] p-5 space-y-4"
     >
-      <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#0F172A]">
+      <h3 className="landing-display text-base font-medium text-[#331E36]">
         Enviar entregable del milestone
       </h3>
 
@@ -45,7 +45,7 @@ export function DeliverableForm({
           <div>
             <label
               htmlFor="deliverable-summary"
-              className="block text-xs font-medium text-[#334155] mb-1"
+              className="block text-xs font-medium text-[#331E36]/80 mb-1"
             >
               Resumen de entrega
             </label>
@@ -56,7 +56,7 @@ export function DeliverableForm({
               placeholder="Describe lo completado y cómo verificarlo."
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
+              className="w-full rounded-xl border border-[#331E36]/20 bg-[#F7FFF3] px-3.5 py-2 text-sm text-[#331E36]"
             />
           </div>
         )}
@@ -67,7 +67,7 @@ export function DeliverableForm({
           <div>
             <label
               htmlFor="deliverable-url"
-              className="block text-xs font-medium text-[#334155] mb-1"
+              className="block text-xs font-medium text-[#331E36]/80 mb-1"
             >
               Enlace de evidencia (repositorio, PDF o demo)
             </label>
@@ -78,7 +78,7 @@ export function DeliverableForm({
               placeholder="https://github.com/..."
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
+              className="w-full rounded-xl border border-[#331E36]/20 bg-[#F7FFF3] px-3.5 py-2 text-sm text-[#331E36]"
             />
           </div>
         )}
@@ -87,7 +87,7 @@ export function DeliverableForm({
       <button
         type="submit"
         disabled={submitting}
-        className="bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+        className="bg-[#331E36] hover:bg-[#41337A] disabled:opacity-60 text-[#ECFEE8] text-xs font-medium px-5 py-2.5 rounded-full cursor-pointer"
       >
         {submitting ? "Enviando…" : "Registrar entregable"}
       </button>

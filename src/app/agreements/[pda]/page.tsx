@@ -20,24 +20,24 @@ export default function AgreementDetailPage({
   params: Promise<{ pda: string }>;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FA] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#ECFEE8] text-[#331E36]">
       <Navbar />
-      <main className="flex-1 max-w-5xl w-full mx-auto px-6 md:px-10 pt-28 pb-16">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-5 lg:px-10 pt-10 pb-16">
         <div className="mb-6">
           <Link
             href="/agreements"
-            className="font-mono text-xs text-[#4F46E5] hover:underline"
+            className="font-mono text-xs text-[#41337A] hover:underline"
           >
             ← Volver a mis acuerdos
           </Link>
-          <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight mt-2">
+          <h1 className="landing-display text-2xl sm:text-3xl font-medium tracking-[-0.015em] mt-2">
             Detalle del acuerdo
           </h1>
         </div>
 
         <Suspense
           fallback={
-            <p className="font-mono text-xs text-[#64748B]">
+            <p className="font-mono text-xs text-[#331E36]/65">
               Cargando detalle del acuerdo…
             </p>
           }
