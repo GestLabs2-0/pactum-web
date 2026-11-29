@@ -23,47 +23,47 @@ export function MarketplaceCard({
   const shortPda = `${marketplace.pda.slice(0, 6)}…${marketplace.pda.slice(-4)}`;
 
   return (
-    <article className="bg-white border border-[#E3E8EE] rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <article className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 flex flex-col justify-between gap-5">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] text-[#64748B]">
+          <span className="font-mono text-[11px] text-[#331E36]/65">
             PDA: {shortPda}
           </span>
           <span
-            className={`font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+            className={`font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full ${
               marketplace.clientRequiresKyc
-                ? "text-[#4F46E5] bg-[#EEF2FF] border-[#C7D2FE]"
-                : "text-[#059669] bg-[#ECFDF5] border-[#A7F3D0]"
+                ? "bg-[#41337A] text-[#ECFEE8]"
+                : "bg-[#C2EFEB] text-[#331E36]"
             }`}
           >
             {marketplace.clientRequiresKyc ? "KYC · SAS" : "Sin KYC"}
           </span>
         </div>
 
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A]">
+        <h3 className="landing-display text-lg font-medium text-[#331E36]">
           {marketplace.name}
         </h3>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
-          <span className="font-mono bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#331E36]/75">
+          <span className="font-mono bg-[#C2EFEB]/70 px-2.5 py-0.5 rounded-full text-[#331E36]">
             {DISPUTE_LABEL[marketplace.disputeMode]}
           </span>
-          <span className="font-mono text-[#64748B]">
+          <span className="font-mono tnum text-[#331E36]/65">
             Jury fee mín: ${marketplace.minJuryFeeUsdc} USDC
           </span>
         </div>
       </div>
 
-      <div className="space-y-3 pt-4 border-t border-[#F1F5F9]">
+      <div className="space-y-3 pt-4 border-t border-[#331E36]/12">
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             disabled={marketplace.clientRegistered}
             onClick={() => void onRegisterRole(marketplace.pda, "client")}
-            className={`text-xs font-semibold px-3 py-2 rounded-lg border transition-colors cursor-pointer ${
+            className={`text-xs font-medium px-3 py-2 rounded-full border transition-colors cursor-pointer ${
               marketplace.clientRegistered
-                ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#059669] cursor-default"
-                : "bg-white border-[#CBD5E1] hover:border-[#4F46E5] text-[#0F172A]"
+                ? "bg-[#C2EFEB] border-[#331E36]/15 text-[#331E36] cursor-default"
+                : "bg-[#ECFEE8] border-[#331E36]/20 hover:border-[#41337A] text-[#331E36]"
             }`}
           >
             {marketplace.clientRegistered ? "Cliente activo ✓" : "Ser Cliente"}
@@ -73,10 +73,10 @@ export function MarketplaceCard({
             type="button"
             disabled={marketplace.providerRegistered}
             onClick={() => void onRegisterRole(marketplace.pda, "provider")}
-            className={`text-xs font-semibold px-3 py-2 rounded-lg border transition-colors cursor-pointer ${
+            className={`text-xs font-medium px-3 py-2 rounded-full border transition-colors cursor-pointer ${
               marketplace.providerRegistered
-                ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#059669] cursor-default"
-                : "bg-white border-[#CBD5E1] hover:border-[#4F46E5] text-[#0F172A]"
+                ? "bg-[#C2EFEB] border-[#331E36]/15 text-[#331E36] cursor-default"
+                : "bg-[#ECFEE8] border-[#331E36]/20 hover:border-[#41337A] text-[#331E36]"
             }`}
           >
             {marketplace.providerRegistered
@@ -87,7 +87,7 @@ export function MarketplaceCard({
 
         <Link
           href={`/marketplaces/${marketplace.pda}`}
-          className="block w-full text-center bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold py-2.5 rounded-lg transition-colors"
+          className="block w-full text-center bg-[#331E36] hover:bg-[#41337A] text-[#ECFEE8] text-xs font-medium py-2.5 rounded-full transition-colors"
         >
           Entrar al mercado y ver ofertas →
         </Link>

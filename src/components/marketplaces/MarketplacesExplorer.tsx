@@ -43,11 +43,11 @@ export function MarketplacesExplorer() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar mercado por nombre o PDA…"
-              className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A]"
+              className="w-full rounded-full border border-[#331E36]/20 bg-[#F7FFF3] px-4 py-2.5 text-sm text-[#331E36] placeholder:text-[#331E36]/45"
             />
           </div>
 
-          <div className="inline-flex rounded-xl border border-[#CBD5E1] bg-white p-1">
+          <div className="inline-flex rounded-full border border-[#331E36]/15 bg-[#F7FFF3] p-1">
             {(
               [
                 { id: "all", label: "Todos" },
@@ -59,10 +59,10 @@ export function MarketplacesExplorer() {
                 key={opt.id}
                 type="button"
                 onClick={() => setKycFilter(opt.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                   kycFilter === opt.id
-                    ? "bg-[#0F172A] text-white"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-[#41337A] text-[#ECFEE8]"
+                    : "text-[#331E36]/75 hover:text-[#331E36]"
                 }`}
               >
                 {opt.label}
@@ -74,7 +74,7 @@ export function MarketplacesExplorer() {
         <button
           type="button"
           onClick={() => setShowCreate((prev) => !prev)}
-          className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer shrink-0"
+          className="bg-[#331E36] hover:bg-[#41337A] text-[#ECFEE8] text-sm font-medium px-5 py-2.5 rounded-full transition-colors cursor-pointer shrink-0"
         >
           {showCreate ? "Cerrar formulario" : "+ Crear marketplace"}
         </button>
@@ -92,11 +92,11 @@ export function MarketplacesExplorer() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#E3E8EE] rounded-2xl p-8 text-sm text-[#64748B] font-mono">
+        <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65 font-mono">
           Cargando mercados disponibles…
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white border border-[#E3E8EE] rounded-2xl p-8 text-sm text-[#64748B]">
+        <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65">
           No se encontraron mercados para esa búsqueda.
         </div>
       ) : (

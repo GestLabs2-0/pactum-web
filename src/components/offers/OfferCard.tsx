@@ -12,21 +12,21 @@ export function OfferCard({ offer, mode, onFund }: OfferCardProps) {
   const totalDeposit = offer.basePriceUsdc + offer.requiredClientBondUsdc;
 
   return (
-    <article className="bg-white border border-[#E3E8EE] rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <article className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 flex flex-col justify-between gap-5">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold text-[#4F46E5] bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 rounded">
+          <span className="font-mono text-[11px] font-medium text-[#331E36] bg-[#C2EFEB] px-2.5 py-0.5 rounded-full">
             {offer.metadata.category}
           </span>
-          <span className="font-mono text-xs text-[#475569]">
+          <span className="font-mono tnum text-xs text-[#331E36]/75">
             ★ {offer.providerScore.toFixed(1)} ({offer.providerReviews})
           </span>
         </div>
 
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A]">
+        <h3 className="landing-display text-lg font-medium text-[#331E36]">
           {offer.metadata.title}
         </h3>
-        <p className="text-sm text-[#475569] leading-relaxed">
+        <p className="text-sm text-[#331E36]/70 leading-relaxed">
           {offer.metadata.summary}
         </p>
 
@@ -34,7 +34,7 @@ export function OfferCard({ offer, mode, onFund }: OfferCardProps) {
           {offer.metadata.deliverables.map((item) => (
             <span
               key={item}
-              className="font-mono text-[11px] text-[#334155] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded"
+              className="font-mono text-[11px] text-[#331E36]/80 bg-[#ECFEE8] border border-[#331E36]/15 px-2.5 py-0.5 rounded-full"
             >
               {item}
             </span>
@@ -42,29 +42,29 @@ export function OfferCard({ offer, mode, onFund }: OfferCardProps) {
         </div>
       </div>
 
-      <div className="space-y-3 pt-4 border-t border-[#F1F5F9]">
+      <div className="space-y-3 pt-4 border-t border-[#331E36]/12">
         <div className="grid grid-cols-3 gap-2 text-xs">
           <div>
-            <span className="block font-mono text-[10px] text-[#64748B]">
+            <span className="block font-mono text-[10px] text-[#331E36]/60">
               PRECIO
             </span>
-            <span className="font-mono font-bold text-[#0F172A]">
+            <span className="font-mono tnum font-medium text-[#331E36]">
               ${offer.basePriceUsdc} USDC
             </span>
           </div>
           <div>
-            <span className="block font-mono text-[10px] text-[#64748B]">
+            <span className="block font-mono text-[10px] text-[#331E36]/60">
               BONO PROV.
             </span>
-            <span className="font-mono font-semibold text-[#059669]">
+            <span className="font-mono tnum font-medium text-[#41337A]">
               ${offer.providerBondUsdc} USDC
             </span>
           </div>
           <div>
-            <span className="block font-mono text-[10px] text-[#64748B]">
+            <span className="block font-mono text-[10px] text-[#331E36]/60">
               BONO CLI.
             </span>
-            <span className="font-mono font-semibold text-[#475569]">
+            <span className="font-mono tnum font-medium text-[#331E36]/80">
               ${offer.requiredClientBondUsdc} USDC
             </span>
           </div>
@@ -74,12 +74,12 @@ export function OfferCard({ offer, mode, onFund }: OfferCardProps) {
           <button
             type="button"
             onClick={() => void onFund(offer)}
-            className="w-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold py-2.5 rounded-lg transition-colors cursor-pointer"
+            className="w-full bg-[#331E36] hover:bg-[#41337A] text-[#ECFEE8] text-xs font-medium py-2.5 rounded-full transition-colors cursor-pointer"
           >
             Financiar oferta (${totalDeposit} USDC en escrow)
           </button>
         ) : (
-          <div className="text-center font-mono text-[11px] text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] py-2 rounded-lg">
+          <div className="text-center font-mono text-[11px] text-[#331E36]/65 bg-[#ECFEE8] border border-[#331E36]/15 py-2 rounded-full">
             Cambia a Modo Cliente para contratar
           </div>
         )}
