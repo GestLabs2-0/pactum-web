@@ -22,3 +22,46 @@
   outline: 2px solid #4f46e5;
   outline-offset: 2px;
 }
+
+.landing-shell {
+  font-family: var(--font-readex-pro), system-ui, sans-serif;
+}
+
+.landing-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.fade-in {
+  animation: kmbFade 0.18s linear both;
+}
+
+@keyframes kmbFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.chev {
+  transition: transform 0.18s linear;
+  display: inline-block;
+}
+
+details[open] .chev {
+  transform: rotate(180deg);
+}

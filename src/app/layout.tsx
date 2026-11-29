@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono, Work_Sans } from "next/font/google";
+import {
+  Archivo,
+  JetBrains_Mono,
+  Outfit,
+  Readex_Pro,
+  Work_Sans,
+} from "next/font/google";
 
 import { Providers } from "@/components/layout/Providers";
 import "./globals.css";
@@ -22,6 +28,18 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["500", "600"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const readexPro = Readex_Pro({
+  variable: "--font-readex-pro",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
 export const metadata: Metadata = {
   title: "Pactum — Consola del Protocolo Comercial",
   description:
@@ -36,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
+      className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${readexPro.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-[#F6F8FA] text-[#0F172A] font-sans">
         <Providers>{children}</Providers>

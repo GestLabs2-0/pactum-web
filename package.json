@@ -21,6 +21,7 @@
     "@react-three/fiber": "^9.8.2",
     "@solana-program/memo": "^0.16.0",
     "@solana/kit": "^8.6.0",
+    "@tabler/icons-react": "^3.53.0",
     "@tanstack/react-form": "^1.33.6",
     "@types/three": "^0.187.0",
     "motion": "^14.14.0",

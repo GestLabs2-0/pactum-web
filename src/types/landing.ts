@@ -61,3 +61,18 @@ export interface VerticalExample {
   description: string;
   exampleFlow: string;
 }
+
+export type AgreementTabKey = "hitos" | "fechas";
+
+export interface LandingNavItem {
+  label: string;
+  href: string;
+}
+
+export interface DisputeBranchItem {
+  id: string;
+  step: string;
+  title: string;
+  summary: string;
+  detail: string;
+}
