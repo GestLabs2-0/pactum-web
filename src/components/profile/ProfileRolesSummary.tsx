@@ -8,12 +8,12 @@ interface ProfileRolesSummaryProps {
 
 export function ProfileRolesSummary({ roles }: ProfileRolesSummaryProps) {
   return (
-    <section className="bg-white border border-[#E3E8EE] rounded-2xl p-6 space-y-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <section className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-6 space-y-4">
       <div>
-        <span className="font-mono text-[11px] font-semibold text-[#4F46E5] uppercase">
+        <span className="font-mono text-[11px] font-medium text-[#41337A] uppercase">
           Reputación portable
         </span>
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0F172A] mt-0.5">
+        <h2 className="landing-display text-lg font-medium text-[#331E36] mt-0.5">
           Roles activos por marketplace
         </h2>
       </div>
@@ -22,18 +22,18 @@ export function ProfileRolesSummary({ roles }: ProfileRolesSummaryProps) {
         {roles.map((item) => (
           <div
             key={`${item.marketplacePda}-${item.role}`}
-            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="rounded-[12px] border border-[#331E36]/14 bg-[#ECFEE8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-sm text-[#0F172A]">
+                <span className="font-medium text-sm text-[#331E36]">
                   {item.marketplaceName}
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-[#4F46E5] bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 rounded">
+                <span className="font-mono text-[11px] font-medium text-[#331E36] bg-[#C2EFEB] px-2.5 py-0.5 rounded-full">
                   {item.role}
                 </span>
               </div>
-              <div className="font-mono text-xs text-[#64748B] mt-1">
+              <div className="font-mono tnum text-xs text-[#331E36]/65 mt-1">
                 {item.completedAgreements} acuerdos completados · ★{" "}
                 {item.score.toFixed(1)}
               </div>
@@ -41,7 +41,7 @@ export function ProfileRolesSummary({ roles }: ProfileRolesSummaryProps) {
 
             <Link
               href={`/marketplaces/${item.marketplacePda}`}
-              className="font-mono text-xs font-semibold text-[#4F46E5] hover:underline"
+              className="font-mono text-xs font-medium text-[#41337A] hover:underline"
             >
               Abrir mercado →
             </Link>
