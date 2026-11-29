@@ -107,10 +107,10 @@ export function DecentralizedDisputesBoard() {
             key={opt.id}
             type="button"
             onClick={() => setFilter(opt.id)}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+            className={`px-4 py-2 rounded-full text-xs font-medium border cursor-pointer transition-colors ${
               filter === opt.id
-                ? "bg-[#0F172A] border-[#0F172A] text-white"
-                : "bg-white border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]"
+                ? "bg-[#41337A] border-[#41337A] text-[#ECFEE8]"
+                : "bg-[#F7FFF3] border-[#331E36]/15 text-[#331E36]/75 hover:text-[#331E36]"
             }`}
           >
             {opt.label}
