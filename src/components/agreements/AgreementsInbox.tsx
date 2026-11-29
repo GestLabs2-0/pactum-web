@@ -3,12 +3,13 @@
 import { useState } from "react";
 
 import { AgreementCard } from "@/components/agreements/AgreementCard";
+import { AgreementCardSkeleton } from "@/components/agreements/AgreementCardSkeleton";
 import { useAgreements } from "@/hooks/useAgreements";
 import type { AgreementUserRole } from "@/types/agreement";
 
 export function AgreementsInbox() {
   const [role, setRole] = useState<AgreementUserRole>("client");
-  const { agreements, loading } = useAgreements(role);
+  const { agreements, loading, error } = useAgreements(role);
 
   return (
     <div className="space-y-6">
@@ -46,8 +47,13 @@ export function AgreementsInbox() {
       </div>
 
       {loading ? (
-        <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65 font-mono">
-          Cargando acuerdos…
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AgreementCardSkeleton />
+          <AgreementCardSkeleton />
+        </div>
+      ) : error ? (
+        <div className="bg-red-50 border border-red-200 rounded-[20px] p-8 text-sm text-red-700">
+          {error}
         </div>
       ) : agreements.length === 0 ? (
         <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65">

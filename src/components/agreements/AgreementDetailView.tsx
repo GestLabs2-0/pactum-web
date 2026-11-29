@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
+import { AgreementDetailSkeleton } from "@/components/agreements/AgreementDetailSkeleton";
 import { AgreementStatusBadge } from "@/components/agreements/AgreementStatusBadge";
 import { DeliverableForm } from "@/components/agreements/DeliverableForm";
 import { ReviewForm } from "@/components/agreements/ReviewForm";
@@ -15,17 +16,45 @@ import {
   useSubmitMilestone,
 } from "@/hooks/contracts/useAgreementContracts";
 import { useWalletContext } from "@/hooks/useWallet";
-import {
-  FALLBACK_AGREEMENTS,
-  fetchAgreementByPda,
-  postAgreementDeliverable,
-} from "@/lib/api/agreements";
+import { agreementsApi } from "@/lib/api/AgreementsApiCalls";
 import type {
   AgreementItem,
   FixedAgreementStatus,
   SubmitDeliverableInput,
   SubmitReviewInput,
 } from "@/types/agreement";
+import type { ApiAgreementDetail } from "@/types/api";
+
+function mapAgreementDetail(
+  detail: ApiAgreementDetail,
+  userWallet: string | null,
+): AgreementItem {
+  const amount = Number(detail.totalAmount);
+  const providerAuth = detail.marketplaceProvider?.authority ?? "";
+  const clientAuth = detail.marketplaceClient?.authority ?? "";
+  const isProvider = Boolean(userWallet && providerAuth === userWallet);
+
+  return {
+    pda: detail.pda,
+    vaultPda: detail.vaultPda,
+    offerTitle: detail.offer?.metadata?.title ?? "Acuerdo Pactum",
+    counterpartyWallet: isProvider ? clientAuth : providerAuth,
+    role: isProvider ? "provider" : "client",
+    totalAmountUsdc: Number.isFinite(amount) ? amount / 1_000_000 : 0,
+    providerBondUsdc: 0,
+    clientBondUsdc: 0,
+    status: detail.status as FixedAgreementStatus,
+    deliverable: detail.deliverableNote
+      ? {
+          summary: detail.deliverableNote.summary,
+          url: detail.deliverableNote.url ?? "",
+          deliverableHash: detail.deliverableHash ?? "",
+        }
+      : undefined,
+    clientReviewed: detail.clientReviewed,
+    providerReviewed: detail.providerReviewed,
+  };
+}
 
 const TIMELINE: FixedAgreementStatus[] = [
   "Pending",
@@ -35,55 +64,88 @@ const TIMELINE: FixedAgreementStatus[] = [
 ];
 
 export function AgreementDetailView({ pda }: { pda: string }) {
-  const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { userWallet } = useWalletContext();
   const { acceptAgreement, loading: txAccept } = useProviderAcceptAgreement();
   const { submitMilestone, loading: txSubmit } = useSubmitMilestone();
   const { approveMilestone, loading: txApprove } = useApproveMilestone();
   const { reviewCounterparty, loading: txReview } = useReviewCounterparty();
 
-  const [agreement, setAgreement] = useState<AgreementItem>(
-    () =>
-      FALLBACK_AGREEMENTS.find((item) => item.pda === pda) ??
-      FALLBACK_AGREEMENTS[0],
-  );
+  const [agreement, setAgreement] = useState<AgreementItem | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    let active = true;
     void (async () => {
-      const token = isAuthenticated ? await getAccessToken() : null;
-      const item = await fetchAgreementByPda(pda, token);
-      setAgreement(item);
+      setLoading(true);
+      setError(null);
+      const res = await agreementsApi.getByPda(pda);
+      if (!active) return;
+
+      if (!res.status || !res.data) {
+        const msg = Array.isArray(res.message)
+          ? res.message.join(", ")
+          : res.message || "No se pudo cargar el acuerdo.";
+        setError(msg);
+        setAgreement(null);
+        toast.error(msg);
+      } else {
+        setAgreement(mapAgreementDetail(res.data, userWallet));
+      }
+      setLoading(false);
     })();
-  }, [getAccessToken, isAuthenticated, pda]);
+    return () => {
+      active = false;
+    };
+  }, [pda, userWallet]);
 
   const handleAccept = async () => {
+    if (!agreement) return;
     if (isAddress(agreement.pda)) {
       const res = await acceptAgreement({
         agreementPda: address(agreement.pda),
       });
       if (!res.status) return;
     }
-    setAgreement((prev) => ({ ...prev, status: "Funded" }));
+    setAgreement((prev) => (prev ? { ...prev, status: "Funded" } : prev));
     toast.success("Acuerdo aceptado y bono depositado en bóveda.");
   };
 
   const handleDeliverable = async (input: SubmitDeliverableInput) => {
+    if (!agreement) return;
     setBusy(true);
     try {
-      const token = isAuthenticated ? await getAccessToken() : null;
-      const hash = await postAgreementDeliverable(agreement.pda, input, token);
+      const res = await agreementsApi.submitDeliverable(agreement.pda, {
+        summary: input.summary,
+        url: input.url || undefined,
+      });
+
+      if (!res.status || !res.data) {
+        const msg = Array.isArray(res.message)
+          ? res.message.join(", ")
+          : res.message || "No se pudo registrar el entregable.";
+        toast.error(msg);
+        return;
+      }
+
+      const hash = res.data.deliverableHash;
       if (isAddress(agreement.pda)) {
-        const res = await submitMilestone({
+        const tx = await submitMilestone({
           agreementPda: address(agreement.pda),
           deliverableHash: hash,
         });
-        if (!res.status) return;
+        if (!tx.status) return;
       }
-      setAgreement((prev) => ({
-        ...prev,
-        status: "Submitted",
-        deliverable: { ...input, deliverableHash: hash },
-      }));
+      setAgreement((prev) =>
+        prev
+          ? {
+              ...prev,
+              status: "Submitted",
+              deliverable: { ...input, deliverableHash: hash },
+            }
+          : prev,
+      );
       toast.success("Entregable registrado para revisión del cliente.");
     } finally {
       setBusy(false);
@@ -91,36 +153,73 @@ export function AgreementDetailView({ pda }: { pda: string }) {
   };
 
   const handleApprove = async () => {
+    if (!agreement) return;
     if (isAddress(agreement.pda)) {
       const res = await approveMilestone({
         agreementPda: address(agreement.pda),
       });
       if (!res.status) return;
     }
-    setAgreement((prev) => ({ ...prev, status: "Completed" }));
+    setAgreement((prev) => (prev ? { ...prev, status: "Completed" } : prev));
     toast.success("Entrega aprobada y fondos liberados al proveedor.");
   };
 
   const handleDispute = async () => {
-    setAgreement((prev) => ({ ...prev, status: "Disputed" }));
+    setAgreement((prev) => (prev ? { ...prev, status: "Disputed" } : prev));
     toast.info("Disputa abierta. Los fondos permanecen congelados en escrow.");
   };
 
   const handleReview = async (input: SubmitReviewInput) => {
-    if (isAddress(agreement.pda)) {
-      const res = await reviewCounterparty({
-        agreementPda: address(agreement.pda),
+    if (!agreement) return;
+    setBusy(true);
+    try {
+      const reviewRes = await agreementsApi.createReview(agreement.pda, {
         rating: input.rating,
+        comment: input.comment,
       });
-      if (!res.status) return;
+      if (!reviewRes.status) {
+        const msg = Array.isArray(reviewRes.message)
+          ? reviewRes.message.join(", ")
+          : reviewRes.message || "No se pudo registrar la reseña.";
+        toast.error(msg);
+        return;
+      }
+
+      if (isAddress(agreement.pda)) {
+        const res = await reviewCounterparty({
+          agreementPda: address(agreement.pda),
+          rating: input.rating,
+        });
+        if (!res.status) return;
+      }
+      setAgreement((prev) =>
+        prev
+          ? {
+              ...prev,
+              clientReviewed:
+                prev.role === "client" ? true : prev.clientReviewed,
+              providerReviewed:
+                prev.role === "provider" ? true : prev.providerReviewed,
+            }
+          : prev,
+      );
+      toast.success("Reseña registrada en el perfil portable.");
+    } finally {
+      setBusy(false);
     }
-    setAgreement((prev) => ({
-      ...prev,
-      clientReviewed: prev.role === "client" ? true : prev.clientReviewed,
-      providerReviewed: prev.role === "provider" ? true : prev.providerReviewed,
-    }));
-    toast.success("Reseña registrada en el perfil portable.");
   };
+
+  if (loading) {
+    return <AgreementDetailSkeleton />;
+  }
+
+  if (error || !agreement) {
+    return (
+      <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-sm text-red-700">
+        {error ?? "Acuerdo no encontrado."}
+      </div>
+    );
+  }
 
   const alreadyReviewed =
     agreement.role === "client"
