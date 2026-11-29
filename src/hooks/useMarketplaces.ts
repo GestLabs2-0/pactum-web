@@ -9,56 +9,72 @@ import {
   useInitRole,
 } from "@/hooks/contracts/useMarketplaceContracts";
 import { useWalletContext } from "@/hooks/useWallet";
-import {
-  createMarketplaceDraft,
-  FALLBACK_MARKETPLACES,
-  fetchMarketplaceRoles,
-  fetchMarketplaces,
-} from "@/lib/api/marketplaces";
+import { marketplacesApi } from "@/lib/api/MarketplacesApiCalls";
+import type { ApiMarketplace } from "@/types/api";
+import type { DisputeMode } from "@/types/console";
 import type {
   CreateMarketplaceInput,
   MarketplaceItem,
 } from "@/types/marketplace";
 
+function mapApiMarketplace(item: ApiMarketplace): MarketplaceItem {
+  const rawFee = Number(item.minJuryFee);
+  return {
+    pda: item.pda,
+    name: item.name,
+    disputeMode: item.disputeMode as DisputeMode,
+    clientRequiresKyc: item.clientRequiresKyc,
+    isActive: item.isActive,
+    minJuryFeeUsdc: Number.isFinite(rawFee) ? rawFee / 1_000_000 : 0,
+  };
+}
+
 export function useMarketplaces() {
-  const { isAuthenticated, getAccessToken } = useWalletContext();
+  const { isAuthenticated } = useWalletContext();
   const { initMarketplace, loading: txCreating } = useInitMarketplace();
   const { initRole } = useInitRole();
 
-  const [marketplaces, setMarketplaces] = useState<MarketplaceItem[]>(
-    FALLBACK_MARKETPLACES,
-  );
+  const [marketplaces, setMarketplaces] = useState<MarketplaceItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const loadMarketplaces = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
-      const items = await fetchMarketplaces();
+      const result = await marketplacesApi.list();
+      if (!result.status || !result.data) {
+        const msg = Array.isArray(result.message)
+          ? result.message.join(", ")
+          : result.message || "No se pudieron cargar los mercados.";
+        setError(msg);
+        setMarketplaces([]);
+        toast.error(msg);
+        return;
+      }
+
+      const items = result.data.map(mapApiMarketplace);
       if (isAuthenticated) {
-        const token = await getAccessToken();
-        if (token) {
-          const enriched = await Promise.all(
-            items.map(async (item) => {
-              const roles = await fetchMarketplaceRoles(item.pda, token);
-              return roles
-                ? {
-                    ...item,
-                    clientRegistered: roles.client,
-                    providerRegistered: roles.provider,
-                  }
-                : item;
-            }),
-          );
-          setMarketplaces(enriched);
-          return;
-        }
+        const enriched = await Promise.all(
+          items.map(async (item) => {
+            const rolesRes = await marketplacesApi.getMyRoles(item.pda);
+            if (!rolesRes.status || !rolesRes.data) return item;
+            return {
+              ...item,
+              clientRegistered: rolesRes.data.client !== null,
+              providerRegistered: rolesRes.data.provider !== null,
+            };
+          }),
+        );
+        setMarketplaces(enriched);
+        return;
       }
       setMarketplaces(items);
     } finally {
       setLoading(false);
     }
-  }, [getAccessToken, isAuthenticated]);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     void loadMarketplaces();
@@ -71,13 +87,21 @@ export function useMarketplaces() {
         const txResult = await initMarketplace(input);
         if (!txResult.status) return null;
 
-        const token = isAuthenticated ? await getAccessToken() : null;
-        const created = await createMarketplaceDraft(input, token);
+        const created: MarketplaceItem = {
+          pda: `Mkt${Date.now()}`,
+          name: input.name,
+          disputeMode: input.disputeMode,
+          clientRequiresKyc: input.clientRequiresKyc,
+          isActive: true,
+          minJuryFeeUsdc: input.minJuryFeeUsdc,
+        };
         setMarketplaces((prev) => [created, ...prev]);
         if (txResult.mocked) {
           toast.success(
             `Mercado "${created.name}" creado en modo vista previa.`,
           );
+        } else {
+          void loadMarketplaces();
         }
         return created;
       } catch {
@@ -87,7 +111,7 @@ export function useMarketplaces() {
         setSubmitting(false);
       }
     },
-    [getAccessToken, initMarketplace, isAuthenticated],
+    [initMarketplace, loadMarketplaces],
   );
 
   const registerRole = useCallback(
@@ -122,6 +146,7 @@ export function useMarketplaces() {
   return {
     marketplaces,
     loading,
+    error,
     submitting: submitting || txCreating,
     createMarketplace,
     registerRole,

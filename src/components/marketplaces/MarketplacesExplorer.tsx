@@ -4,11 +4,18 @@ import { useMemo, useState } from "react";
 
 import { CreateMarketplaceForm } from "@/components/marketplaces/CreateMarketplaceForm";
 import { MarketplaceCard } from "@/components/marketplaces/MarketplaceCard";
+import { MarketplaceCardSkeleton } from "@/components/marketplaces/MarketplaceCardSkeleton";
 import { useMarketplaces } from "@/hooks/useMarketplaces";
 
 export function MarketplacesExplorer() {
-  const { marketplaces, loading, submitting, createMarketplace, registerRole } =
-    useMarketplaces();
+  const {
+    marketplaces,
+    loading,
+    error,
+    submitting,
+    createMarketplace,
+    registerRole,
+  } = useMarketplaces();
 
   const [query, setQuery] = useState("");
   const [kycFilter, setKycFilter] = useState<"all" | "kyc" | "open">("all");
@@ -92,8 +99,14 @@ export function MarketplacesExplorer() {
       )}
 
       {loading ? (
-        <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65 font-mono">
-          Cargando mercados disponibles…
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <MarketplaceCardSkeleton />
+          <MarketplaceCardSkeleton />
+          <MarketplaceCardSkeleton />
+        </div>
+      ) : error ? (
+        <div className="bg-red-50 border border-red-200 rounded-[20px] p-8 text-sm text-red-700">
+          {error}
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-[#F7FFF3] border border-[#331E36]/14 rounded-[20px] p-8 text-sm text-[#331E36]/65">
