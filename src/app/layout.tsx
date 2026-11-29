@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono, Work_Sans } from "next/font/google";
+import {
+  Archivo,
+  JetBrains_Mono,
+  Outfit,
+  Readex_Pro,
+  Work_Sans,
+} from "next/font/google";
 
-import { Providers } from "@/components/Providers";
+import { Providers } from "@/components/layout/Providers";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -22,10 +28,22 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["500", "600"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const readexPro = Readex_Pro({
+  variable: "--font-readex-pro",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
 export const metadata: Metadata = {
-  title: "Pactum Carga — Asegura los pagos de tus fletes",
+  title: "Pactum — Consola del Protocolo Comercial",
   description:
-    "Conectamos gandoleros con clientes garantizando pagos seguros en USDC y entregas responsables sobre Solana.",
+    "Crea marketplaces, registra proveedores y clientes, y prueba acuerdos con pago protegido en vivo.",
 };
 
 export default function RootLayout({
@@ -36,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
+      className={`${archivo.variable} ${workSans.variable} ${jetbrainsMono.variable} ${outfit.variable} ${readexPro.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[#F7F6F2] text-[#161B19] font-sans">
+      <body className="min-h-full bg-[#ECFEE8] text-[#331E36] landing-shell">
         <Providers>{children}</Providers>
       </body>
     </html>
